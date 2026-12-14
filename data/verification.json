@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T16:34:11+00:00",
+ "generated": "2026-12-14T16:36:36+00:00",
  "checkedDate": "2026-12-14",
  "sources": {
   "ons-crime": {
@@ -43,15 +43,15 @@
    "note": null
   },
   "uscirf": {
-   "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "status": 200,
+   "note": null
   },
   "osce": {
    "status": 200,
    "note": null
   },
   "state-religion": {
-   "status": 407,
+   "status": 403,
    "note": "live (bot-protected, reachable in a browser)"
   }
  }
