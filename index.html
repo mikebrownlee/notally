@@ -1,56 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NoTally — we count what they don't</title>
-<meta name="description" content="Independent, source-backed monitoring of the numbers governments don't publish: religiously-motivated attacks, population shifts, crime, and migration — worldwide.">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoTally — We count what they don't.</title>
+<meta name="description" content="Independent, source-backed monitoring of religiously motivated crime, attacks on places of worship, population shifts and migration worldwide.">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
 </head>
-<body>
-
-<header class="masthead">
-  <div class="wordmark">NO<span class="slash">/</span>TALLY</div>
-  <div class="tagline">We count what they don't. Every number sourced. Every gap named.</div>
-  <nav>
-    <a href="#live">Live feed</a>
-    <a href="#eurostat">Eurostat</a>
-    <a href="#world">World</a>
-    <a href="#verify">Verification</a>
-    <a href="#ledger">Ledger</a>
-    <a href="#gaps">Gap register</a>
-    <a href="#method">Method</a>
-  </nav>
+<body id="overview">
+<a class="skip" href="#world">Skip to data</a>
+<header>
+  <div class="wrap masthead">
+    <a class="wordmark" href="#overview">NO<span>/</span>TALLY</a>
+    <nav aria-label="Main">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#verify">Sources</a>
+      <a href="#live">Live feeds</a>
+      <a href="#ledger">Ledger</a>
+      <a href="#gaps">Gap register</a>
+      <a href="#method">Method</a>
+    </nav>
+    <div id="connection" role="status">Connecting…</div>
+  </div>
 </header>
+<main class="wrap">
+  <div id="offline" role="alert" hidden>Backend offline. Local datasets may be unavailable. Trying official feeds directly. <a href="/">Retry</a></div>
+  <div class="hero">
+    <div class="eyebrow">Independent data monitoring</div>
+    <h1>We count what they don't<span>.</span></h1>
+    <p>Every number sourced. Every gap named.</p>
+  </div>
+  <div id="health" aria-live="polite">
+    <div><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6Z M8 12l3 3 5-6"/></svg>Last verification <b id="checked">—</b></div>
+    <div><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg>World data <b id="generated">—</b></div>
+    <div><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Sources tracked <b id="count">—</b></div>
+  </div>
 
-<main>
-
-<section id="live" class="panel">
-  <h2>Live probe <span class="sub">pulled directly from public feeds, in your browser</span></h2>
-  <p class="note">We query official police data feeds right now. If a feed returns nothing for a category that should exist — that absence is recorded as a gap, not ignored.</p>
-  <div id="probe-status" class="status">Querying official feeds…</div>
-  <div id="probe-results"></div>
-</section>
-
-<section id="eurostat" class="panel">
-  <h2>Eurostat <span class="sub">official EU statistics, queried live</span></h2>
-  <p class="note">Unemployment rate (15–64, Eurostat une_rt_a) — official EU data pulled directly from the Eurostat API in your browser.</p>
-  <div id="eurostat-status" class="status">Querying Eurostat…</div>
-  <div id="eurostat-results"></div>
-</section>
-
-<section id="world" class="panel">
-  <h2>World <span class="sub">population, from official national sources via the World Bank</span></h2>
-  <p class="note">Refreshed nightly by our pipeline. Every figure links to its World Bank / national statistics source.</p>
-  <div id="world-status" class="status">Loading…</div>
-  <div id="world-results"></div>
-</section>
-
-<section id="verify" class="panel">
-  <h2>Source verification <span class="sub">every cited source checked live — no AI in the numbers</span></h2>
-  <div id="verify-status" class="status">Checking sources…</div>
-</section>
-
+  <div class="grid">
+    <section id="world" class="box">
+      <div class="heading">
+        <h2><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>World population</h2>
+        <a class="source" id="bank" href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a>
+      </div>
+      <p class="note" id="world-status" role="status">Loading population…</p>
+      <div id="world-results"></div>
+      <p id="history" role="status"></p>
+    </section>
+    <section id="verify" class="box">
+      <div class="heading">
+        <h2><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6Z M8 12l3 3 5-6"/></svg>Source verification</h2>
+        <a class="tag" href="#method">Multi-proof</a>
+      </div>
+      <div id="verify-status" role="status">Checking sources…</div>
+      <ul id="sources"></ul>
+      <p class="note">Checks measure reachability. See the <a href="#ledger">ledger</a> for corroboration.</p>
+    </section>
+    <section id="live" class="box">
+      <div class="heading"><h2>UK crime probe</h2><a id="police" class="source" href="https://data.police.uk/">data.police.uk</a></div>
+      <label>London · street crime near 51.5, −0.1 <input type="month" id="month" required pattern="[0-9]{4}-(0[1-9]|1[0-2])"></label>
+      <p class="note" id="probe-status" role="status"></p>
+      <div id="probe-results"></div>
+    </section>
+    <section id="eurostat" class="box">
+      <div class="heading"><h2>EU unemployment</h2><a id="estat" class="source" href="https://ec.europa.eu/eurostat/">Eurostat</a></div>
+      <p>Share of the labour force · ages 20–64 · 2024</p>
+      <p class="note" id="eurostat-status" role="status">Loading rates…</p>
+      <div id="eurostat-results"></div>
+    </section>
+  </div>
 <section id="ledger" class="panel">
   <h2>The ledger <span class="sub">what we track, and where every number comes from</span></h2>
   <div id="ledger-list"></div>
@@ -65,7 +83,7 @@
   <h2>Method</h2>
   <ol class="method">
     <li><strong>Official first.</strong> Every figure links to its primary source: national statistics offices, police feeds, census bureaus, border/port agencies. Public filings count as official.</li>
-    <li><strong>Multi-proof.</strong> No claim stands on one source. Each has ≥2 independent official sources; single-source figures are marked LOW confidence.</li>
+    <li><strong>Multi-proof (≥2 sources).</strong> No claim stands on one source. Each has ≥2 independent official sources; single-source figures are marked LOW confidence.</li>
     <li><strong>No AI in the numbers.</strong> AI never generates a statistic. It only monitors, extracts, and cross-checks. Every number traces to a human-published official source.</li>
     <li><strong>Social = signal, not fact.</strong> Posts on X, Reddit, YouTube are leads to be cross-checked against official sources — never cited as proof on their own.</li>
     <li><strong>Gaps are findings.</strong> When a feed stops reporting a category, or two agencies disagree, we record it. A missing number is data.</li>
@@ -82,6 +100,5 @@
   <p class="footnote">Data feeds used: data.police.uk (UK Home Office), ONS, US FBI NIBRS, UN World Population Prospects, Eurostat, national census bureaus. All sources public.</p>
 </footer>
 
-<script src="app.js"></script>
 </body>
 </html>

@@ -1,59 +1,3 @@
-// NoTally — static, no dependencies.
-
-const CITIES = [
-  { name: "London (Metropolitan)", lat: 51.505, lng: -0.09 },
-  { name: "Manchester", lat: 53.48, lng: -2.24 },
-  { name: "Birmingham", lat: 52.486, lng: -1.901 },
-  { name: "Leeds", lat: 53.8, lng: -1.55 },
-  { name: "Bradford", lat: 53.795, lng: -1.759 },
-  { name: "Glasgow", lat: 55.86, lng: -4.25 },
-];
-
-function recentMonth() {
-  const d = new Date();
-  d.setMonth(d.getMonth() - 1);
-  return d.toISOString().slice(0, 7);
-}
-
-async function probe() {
-  const status = document.getElementById("probe-status");
-  const results = document.getElementById("probe-results");
-  const month = recentMonth();
-  const rows = [];
-  let errors = 0;
-
-  for (const city of CITIES) {
-    try {
-      const url = `https://data.police.uk/api/crimes-street/all-crime?lat=${city.lat}&lng=${city.lng}&date=${month}`;
-      const r = await fetch(url);
-      if (!r.ok) throw new Error(r.status);
-      const crimes = await r.json();
-      const hate = crimes.filter(c => c.category === "hate-crime").length;
-      const arson = crimes.filter(c => c.category === "criminal-damage-arson").length;
-      rows.push({ name: city.name, total: crimes.length, hate, arson });
-    } catch (e) {
-      errors++;
-      rows.push({ name: city.name, total: null, hate: null, arson: null });
-    }
-  }
-
-  if (errors === CITIES.length) {
-    status.className = "status err";
-    status.textContent = "Feed unreachable. Official source: https://data.police.uk — try again shortly.";
-    return;
-  }
-
-  status.className = "status done";
-  status.textContent = `Queried data.police.uk directly — ${month}, ${CITIES.length - errors}/${CITIES.length} forces responded. No server, no cache: these numbers came from the official feed into your browser.`;
-
-  const head = `<div class="probe-row head"><span>Force area</span><span class="num">Crimes</span><span class="num">Hate crime</span><span class="num">Arson</span></div>`;
-  const body = rows.map(r =>
-    `<div class="probe-row"><span>${r.name}</span><span class="num">${r.total ?? "—"}</span><span class="num">${r.hate ?? "—"}</span><span class="num">${r.arson ?? "—"}</span></div>`
-  ).join("");
-  results.innerHTML = head + body +
-    `<p class="note" style="margin-top:12px">If hate-crime counts read 0 while arson is non-zero, we flag it: the feed no longer breaks out religion in this view. That is a gap, recorded below.</p>`;
-}
-
 // ---- Ledger: what we track, with primary sources ----
 const LEDGER = [
   {
@@ -112,8 +56,9 @@ const LEDGER = [
     statusLabel: "OFFICIAL FEED",
     desc: "Eurostat: asylum, residence permits, migration flows. Official and comparable across countries.",
     sources: [
-      { name: "Eurostat database", url: "https://ec.europa.eu/eurostat/web/main/data/database" },
-      { name: "Eurostat — official EU statistics API", url: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a" },
+      { publisher: "Eurostat", name: "Eurostat database", url: "https://ec.europa.eu/eurostat/web/main/data/database" },
+      { publisher: "Eurostat", name: "Eurostat — official EU statistics API", url: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a" },
+      { name: "UN World Population Prospects — demographics", url: "https://population.un.org/wpp/" },
     ],
     confidence: "HIGH — official",
   },
@@ -162,7 +107,8 @@ function render() {
 
 function card(e) {
   const srcs = e.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a>`).join(" · ");
-  const proof = `<span class="badge ok">${e.sources.length} INDEPENDENT SOURCES</span>`;
+  const publishers = new Set(e.sources.map(s => s.publisher || s.name));
+  const proof = `<span class="badge ok">${publishers.size} INDEPENDENT SOURCES</span>`;
   return `<div class="card"><h3>${e.title}<span class="badge ${e.status}">${e.statusLabel}</span>${proof}</h3>
     <p>${e.desc}</p>
     <p class="meta">SOURCES → ${srcs}</p>
@@ -170,86 +116,266 @@ function card(e) {
 }
 
 render();
+
+function updateNav() {
+  for (const link of document.querySelectorAll("nav a")) {
+    if (link.hash === (location.hash || "#overview")) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("hashchange", updateNav);
+updateNav();
+
+const el = id => document.getElementById(id);
+const number = n => n.toLocaleString("en-GB");
+const signed = n => (n > 0 ? "+" : "") + number(n);
+const dateLabel = s => s ? new Date(s).toLocaleDateString("en-GB", {
+  day: "2-digit", month: "short", year: "numeric", timeZone: "UTC"
+}) : "Pending";
+
+function node(tag, text, className = "") {
+  const item = document.createElement(tag);
+  item.className = className;
+  item.textContent = text;
+  return item;
+}
+
+function error(id, message) {
+  el(id).classList.add("err");
+  el(id).textContent = message;
+}
+
+async function json(url) {
+  const response = await fetch(url, {signal: AbortSignal.timeout(15000)});
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+}
+
+function offline() {
+  el("offline").hidden = false;
+  error("connection", "API offline");
+}
+
+async function health() {
+  try {
+    const data = await json("/api/health");
+    if (data.status !== "ok") throw new Error();
+    el("checked").textContent = dateLabel(data.verification_date);
+    el("generated").textContent = dateLabel(data.world_data_generated);
+    el("count").textContent = data.sources;
+    el("connection").textContent = "API online";
+    el("connection").className = "ok";
+    return true;
+  } catch {
+    offline();
+    return false;
+  }
+}
+
+function limitRows(container, rows, limit, label) {
+  if (rows.length <= limit) return;
+  const button = node("button", "", "more");
+  function toggle(open) {
+    for (const row of rows.slice(limit)) row.hidden = !open;
+    button.setAttribute("aria-expanded", open);
+    button.textContent = open ? "Show fewer" : `View all ${rows.length} ${label}`;
+  }
+  toggle(false);
+  button.onclick = () => toggle(button.getAttribute("aria-expanded") !== "true");
+  container.after(button);
+}
+
+function checkState(check) {
+  if (!check) return "Unchecked";
+  if (check.status >= 200 && check.status < 400) return "Live";
+  if ([403, 407].includes(check.status) && check.note?.includes("bot-protected")) return "Protected";
+  return "Broken";
+}
+
+async function verification() {
+  const [registry, report] = await Promise.allSettled([json("/api/sources"), json("/api/verification")]);
+  const list = el("sources");
+  const status = el("verify-status");
+  const sources = registry.value?.sources;
+  if (!sources?.length) {
+    error("verify-status", "Source registry unavailable. ");
+    const link = node("a", "View source links in the ledger");
+    link.href = "#ledger";
+    status.append(link);
+    return;
+  }
+  const checks = report.value?.sources;
+  const colors = {Broken: "err", Unchecked: "dim", Live: "ok", Protected: "warn"};
+  const summary = node("div", "", "summary");
+  const meter = node("div", "", "meter");
+  meter.setAttribute("aria-hidden", "true");
+  for (const [state, color] of Object.entries(colors)) {
+    const group = sources.filter(s => checkState(checks?.[s.id]) === state);
+    if (!group.length) continue;
+    summary.append(node("span", group.length + " " + state.toLowerCase(), color));
+    for (const source of group) {
+      const check = checks?.[source.id];
+      meter.append(node("i", "", color));
+      const row = node("li");
+      const link = node("a", source.name, "source");
+      link.href = source.url;
+      if (source.type === "social") link.append(node("small", "Social · signal only"));
+      const badge = node("span", state, "indicator " + color);
+      if (check) badge.title = [check.status, check.note].filter(Boolean).join(" · ");
+      row.append(link, badge);
+      if (state === "Protected" || state === "Broken") {
+        row.append(node("small", badge.title || "No response"));
+      }
+      list.append(row);
+    }
+  }
+  status.replaceChildren(summary, meter);
+  if (!checks) status.append(node("p", "Verification unavailable. Open the source links to check manually.", "err"));
+  limitRows(list, [...list.children], Math.max(6, list.querySelectorAll(".err").length), "sources");
+}
+
+async function population() {
+  const [world, history] = await Promise.allSettled([json("/api/population"), json("/api/history?limit=30")]);
+  const rows = Object.values(world.value?.countries || {})
+    .map(c => ({...c, pop: c["SP.POP.TOTL"], growth: c["SP.POP.GROW"]}))
+    .filter(c => Number.isFinite(c.pop?.value))
+    .sort((a,b) => b.pop.value - a.pop.value);
+  if (!rows.length) {
+    error("world-status", "Population unavailable. Run the pipeline (fetch_world_data.py) and reload.");
+    return;
+  }
+  const data = world.value;
+  el("bank").href = data.sourceUrl;
+  el("bank").title = data.source;
+  const years = new Set(rows.map(c => c.pop.year));
+  el("world-status").textContent = `${rows.length} countries · ${years.size === 1 ? rows[0].pop.year : "Multiple years"} · Annual growth · Single source · Low confidence`;
+  const entries = history.value?.entries;
+  const first = entries?.[0], last = entries?.at(-1);
+  const trends = entries?.length >= 2;
+  if (!entries) error("history", "Snapshot history unavailable.");
+  else el("history").textContent = trends
+    ? `Snapshot change · ${first.date} to ${last.date}`
+    : "Collecting history · Trends appear after two snapshots.";
+  const table = node("table");
+  table.setAttribute("aria-label", "World population and annual growth");
+  const header = table.createTHead().insertRow();
+  for (const title of ["Country", "Population ↓", "Growth"]) header.append(node("th", title));
+  if (trends) header.append(node("th", "Change"));
+  const body = table.createTBody();
+  for (const {iso3, name, pop, growth} of rows) {
+    const row = body.insertRow();
+    const country = node("th", name || iso3);
+    if (name) country.prepend(node("span", iso3, "iso"));
+    row.append(country);
+    const value = row.insertCell();
+    value.textContent = number(pop.value);
+    if (years.size > 1) value.append(node("small", pop.year));
+    const bar = node("i");
+    bar.style.width = pop.value / rows[0].pop.value * 100 + "%";
+    value.append(bar);
+    const rate = row.insertCell();
+    if (Number.isFinite(growth?.value)) {
+      rate.textContent = (growth.value > 0 ? "+" : "") + growth.value.toFixed(2) + "%";
+      rate.className = growth.value < 0 ? "err" : "ok";
+      if (growth.year !== pop.year) rate.append(node("small", growth.year));
+    } else rate.textContent = "—";
+    if (trends) {
+      const start = first.populations[iso3], end = last.populations[iso3];
+      row.insertCell().textContent = Number.isFinite(start) && Number.isFinite(end) ? signed(end - start) : "—";
+    }
+  }
+  el("world-results").append(table);
+  limitRows(el("world-results"), [...body.rows], 8, "countries");
+}
+
+const online = health();
+verification();
+population();
+
+async function feed(path, link, direct, parseDirect) {
+  link.href = direct;
+  if (await online) {
+    try {
+      const data = await json("/api/" + path);
+      return {data, label: data.cache_age_s ? `Cached · ${number(data.cache_age_s)}s old` : "API"};
+    } catch (failure) {
+      // A failed upstream request can still come from a healthy API.
+      if (await health()) throw failure;
+    }
+  }
+  return {data: parseDirect(await json(direct)), label: "Direct feed"};
+}
+
+function crimeCounts(records) {
+  const counts = Object.create(null);
+  for (const {category} of records) counts[category] = (counts[category] || 0) + 1;
+  return {total: records.length, hate_crime: counts["hate-crime"] || 0, by_category: counts};
+}
+
+function breakdown(container, values, suffix = "") {
+  const list = node("dl");
+  for (const [key, value] of values.sort((a,b) => b[1] - a[1])) {
+    list.append(node("dt", key.replaceAll("-", " ")), node("dd", number(value) + suffix));
+  }
+  container.append(list);
+}
+
+const month = el("month");
+const now = new Date();
+month.max = now.toISOString().slice(0,7);
+now.setUTCMonth(now.getUTCMonth() - 3, 1);
+month.value = now.toISOString().slice(0,7);
+month.onchange = probe;
 probe();
-eurostatPanel();
-worldPanel();
-verifyPanel();
 
-// ---- Source verification (deterministic, no AI) ----
-async function verifyPanel() {
-  const el = document.getElementById("verify-status");
-  if (!el) return;
+async function probe() {
+  const date = month.value;
+  const results = el("probe-results");
+  results.replaceChildren();
+  const status = el("probe-status");
+  status.classList.remove("err");
+  if (!month.validity.valid) {
+    error("probe-status", "Choose a valid month.");
+    return;
+  }
+  status.textContent = "Loading police records…";
+  const query = "?lat=51.5&lng=-0.1&date=" + date;
   try {
-    const r = await fetch("data/verification.json");
-    if (!r.ok) throw new Error(r.status);
-    const d = await r.json();
-    const total = Object.keys(d.sources).length;
-    const dead = Object.entries(d.sources).filter(([, v]) => !v.status || (v.status >= 400 && !v.note));
-    el.className = dead.length ? "status" : "status done";
-    el.textContent = dead.length
-      ? `${total - dead.length}/${total} sources live (checked ${d.checkedDate}). Dead/broken: ${dead.map(([k]) => k).join(", ")} — claims citing them are marked UNVERIFIED.`
-      : `All ${total} cited sources verified live on ${d.checkedDate}. Every claim below has ${'≥'}2 independent sources.`;
-  } catch (e) {
-    el.className = "status";
-    el.textContent = "Source verification not yet run (data/verification.json missing).";
+    const {data, label} = await feed("crime" + query, el("police"),
+      "https://data.police.uk/api/crimes-street/all-crime" + query, crimeCounts);
+    if (date !== month.value) return;
+    status.textContent = label + " · " + date + " · Single source · Low confidence";
+    breakdown(results, [["Total crimes", data.total], ["Hate crime", data.hate_crime]]);
+    if (data.hate_crime === 0) {
+      results.append(node("p", "Gap · This feed no longer breaks out religion. Zero tagged records does not rule out hate crime.", "warn"));
+    }
+    breakdown(results, Object.entries(data.by_category));
+  } catch {
+    if (date === month.value) error("probe-status", "Police feed unavailable. Check data.police.uk or try another month.");
   }
 }
 
-// ---- Eurostat live panel (CORS-enabled official EU API) ----
-const EU_GEO = [
-  ["DE", "Germany"], ["FR", "France"], ["IT", "Italy"], ["ES", "Spain"],
-  ["PL", "Poland"], ["NL", "Netherlands"], ["SE", "Sweden"], ["IE", "Ireland"],
-  ["PT", "Portugal"], ["GR", "Greece"],
-];
-
-async function eurostatPanel() {
-  const status = document.getElementById("eurostat-status");
-  const results = document.getElementById("eurostat-results");
+async function eurostat() {
+  const query = "time=2024&geo=DE&geo=FR&geo=IT&age=Y20-64&sex=T&unit=PC_ACT";
   try {
-    const geos = EU_GEO.map(([c]) => `geo=${c}`).join("&");
-    const url = `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?format=JSON&lang=en&time=2024&${geos}&age=Y20-64&sex=T&unit=PC_ACT`;
-    const r = await fetch(url);
-    if (!r.ok) throw new Error(r.status);
-    const d = await r.json();
-    const geoIdx = d.dimension.geo.category.index;
-    const nameOf = Object.fromEntries(EU_GEO);
-    const rows = Object.entries(geoIdx)
-      .map(([code, i]) => ({ code, name: nameOf[code] || code, value: d.value[String(i)] }))
-      .filter(x => x.value != null)
-      .sort((a, b) => b.value - a.value);
-    if (!rows.length) throw new Error("empty");
-    status.className = "status done";
-    status.textContent = "Eurostat une_rt_a — unemployment rate, ages 20–64, 2024, % of labour force. Live from ec.europa.eu.";
-    results.innerHTML = rows.map(x =>
-      `<div class="probe-row"><span>${x.name}</span><span class="num">${x.value}%</span></div>`).join("");
-  } catch (e) {
-    status.className = "status err";
-    status.textContent = "Eurostat unreachable — official source: https://ec.europa.eu/eurostat (dataset une_rt_a)";
+    const {data, label} = await feed("eurostat/une_rt_a?" + query, el("estat"),
+      "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?format=JSON&lang=en&" + query,
+      raw => ({data: raw}));
+    // Only geography varies. JSON-stat positions follow the returned index.
+    const d = data.data;
+    const geo = d.dimension.geo.category;
+    const rates = Object.entries(geo.index)
+      .map(([code, i]) => {
+        const flag = d.extension?.status?.label?.[d.status?.[i]];
+        const name = geo.label?.[code] || code;
+        return [flag ? name + " · " + flag : name, d.value[i]];
+      })
+      .filter(([, value]) => Number.isFinite(value));
+    if (!rates.length) throw new Error();
+    breakdown(el("eurostat-results"), rates, "%");
+    el("eurostat-status").textContent = label + " · une_rt_a · Single source · Low confidence";
+  } catch {
+    error("eurostat-status", "Rates unavailable. Check Eurostat dataset une_rt_a.");
   }
 }
-
-// ---- World population (nightly pipeline from World Bank) ----
-async function worldPanel() {
-  const status = document.getElementById("world-status");
-  const results = document.getElementById("world-results");
-  try {
-    const r = await fetch("data/world.json");
-    if (!r.ok) throw new Error(r.status);
-    const d = await r.json();
-    status.className = "status done";
-    status.textContent = `Source: ${d.source}. Generated ${d.generated} by our nightly pipeline. <a href="${d.sourceUrl}" target="_blank" rel="noopener">data.worldbank.org</a>`;
-    const rows = Object.values(d.countries)
-      .filter(c => c["SP.POP.TOTL"] && c["SP.POP.TOTL"].value != null)
-      .sort((a, b) => b["SP.POP.TOTL"].value - a["SP.POP.TOTL"].value);
-    results.innerHTML = `<div class="probe-row head"><span>Country</span><span class="num">Population</span><span class="num">Growth %/yr</span></div>` +
-      rows.map(c => {
-        const pop = c["SP.POP.TOTL"].value;
-        const grow = c["SP.POP.GROW"] && c["SP.POP.GROW"].value != null ? c["SP.POP.GROW"].value.toFixed(2) : "—";
-        const name = c.name || c.iso3;
-        return `<div class="probe-row"><span>${name} (${c["SP.POP.TOTL"].year})</span><span class="num">${pop.toLocaleString("en-GB")}</span><span class="num">${grow}</span></div>`;
-      }).join("");
-  } catch (e) {
-    status.className = "status err";
-    status.textContent = "data/world.json not generated yet — run fetch_world_data.py or wait for the nightly pipeline.";
-  }
-}
+eurostat();
