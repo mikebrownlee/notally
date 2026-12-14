@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T16:36:36+00:00",
+ "generated": "2026-12-14T16:53:31+00:00",
  "checkedDate": "2026-12-14",
  "sources": {
   "ons-crime": {
@@ -43,16 +43,48 @@
    "note": null
   },
   "uscirf": {
-   "status": 200,
-   "note": null
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
   },
   "osce": {
    "status": 200,
    "note": null
   },
   "state-religion": {
-   "status": 403,
+   "status": 407,
    "note": "live (bot-protected, reachable in a browser)"
+  },
+  "uscensus": {
+   "status": 200,
+   "note": null
+  },
+  "abs-au": {
+   "status": 200,
+   "note": null
+  },
+  "statcan-ca": {
+   "status": 200,
+   "note": null
+  },
+  "destatis-de": {
+   "status": 200,
+   "note": null
+  },
+  "insee-fr": {
+   "status": 200,
+   "note": null
+  },
+  "stat-go-jp": {
+   "status": 200,
+   "note": null
+  },
+  "arxiv": {
+   "status": 200,
+   "note": null
+  },
+  "crossref": {
+   "status": 200,
+   "note": null
   }
  }
 }

@@ -1,5 +1,5 @@
 {
-  "note": "Every source NoTally cites. 'official' = government/national-statistics body. 'api' = machine-readable official feed. 'social' = social platform, used only as a signal to be cross-checked, never as a primary fact.",
+  "note": "Every source NoTally cites. 'official' = government/national-statistics body. 'api' = machine-readable official feed. 'paper' = academic/research papers (arXiv, Crossref). 'social' = social platform, used only as a signal to be cross-checked, never as a primary fact.",
   "sources": [
     { "id": "ons-crime", "name": "ONS — Crime in England and Wales", "type": "official", "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/bulletins/crimeinenglandandwales/yearendingmarch2025" },
     { "id": "ons-census", "name": "ONS — Census", "type": "official", "url": "https://www.ons.gov.uk/census" },
@@ -13,6 +13,14 @@
     { "id": "pew", "name": "Pew Research Center — Religion", "type": "official", "url": "https://www.pewresearch.org/religion/" },
     { "id": "uscirf", "name": "USCIRF — US Commission on International Religious Freedom", "type": "official", "url": "https://www.uscirf.gov/" },
     { "id": "osce", "name": "OSCE ODIHR — tolerance and non-discrimination", "type": "official", "url": "https://www.osce.org/odihr" },
-    { "id": "state-religion", "name": "US State Dept — International Religious Freedom Report", "type": "official", "url": "https://www.state.gov/" }
+    { "id": "state-religion", "name": "US State Dept — International Religious Freedom Report", "type": "official", "url": "https://www.state.gov/" },
+    { "id": "uscensus", "name": "US Census Bureau", "type": "official", "url": "https://www.census.gov/" },
+    { "id": "abs-au", "name": "Australian Bureau of Statistics", "type": "official", "url": "https://www.abs.gov.au/" },
+    { "id": "statcan-ca", "name": "Statistics Canada", "type": "official", "url": "https://www.statcan.gc.ca/" },
+    { "id": "destatis-de", "name": "Destatis — German Federal Statistical Office", "type": "official", "url": "https://www.destatis.de/EN/" },
+    { "id": "insee-fr", "name": "INSEE — French National Institute of Statistics", "type": "official", "url": "https://www.insee.fr/" },
+    { "id": "stat-go-jp", "name": "Statistics Bureau of Japan", "type": "official", "url": "https://www.stat.go.jp/english/" },
+    { "id": "arxiv", "name": "arXiv — open-access research papers", "type": "paper", "url": "http://export.arxiv.org/api/query?search_query=all:religious+crime&max_results=1" },
+    { "id": "crossref", "name": "Crossref — academic paper metadata (all disciplines)", "type": "paper", "url": "https://api.crossref.org/works?query=religion+and+crime&rows=1" }
   ]
 }
