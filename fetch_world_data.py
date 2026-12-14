@@ -59,6 +59,15 @@ def main():
 
     with open("data/world.json", "w") as f:
         json.dump(out, f, indent=1)
+
+    # append a time-series snapshot for /api/history
+    snapshot = {
+        "date": date.today().isoformat(),
+        "populations": {iso: e["SP.POP.TOTL"]["value"] for iso, e in out["countries"].items() if e.get("SP.POP.TOTL")},
+    }
+    with open("data/history.jsonl", "a") as f:
+        f.write(json.dumps(snapshot) + "\n")
+
     print(f"wrote data/world.json — {len(out['countries'])} countries")
 
 
