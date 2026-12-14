@@ -17,7 +17,7 @@ UA = "NoTally/1.0 source verifier"
 def check(src):
     req = urllib.request.Request(src["url"], headers={"User-Agent": UA})
     try:
-        with urllib.request.urlopen(req, timeout=25) as r:
+        with urllib.request.urlopen(req, timeout=60) as r:
             return src["id"], r.status, None
     except urllib.error.HTTPError as e:
         # 403/407 = bot protection, not a dead source: the page exists, it just blocks scripts.
@@ -32,7 +32,7 @@ def main():
     with open("data/sources.json") as f:
         data = json.load(f)
     results = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         for sid, status, note in ex.map(check, data["sources"]):
             results[sid] = {"status": status, "note": note}
 

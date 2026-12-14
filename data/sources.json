@@ -1,26 +1,686 @@
 {
-  "note": "Every source NoTally cites. 'official' = government/national-statistics body. 'api' = machine-readable official feed. 'paper' = academic/research papers (arXiv, Crossref). 'social' = social platform, used only as a signal to be cross-checked, never as a primary fact.",
+  "note": "Every source NoTally cites. 'official' = government/national-statistics body. 'api' = machine-readable official feed. 'paper' = academic/research papers (arXiv, Crossref). 'social' = social platform, used only as a signal to be cross-checked, never as a primary fact. Gov sources gathered by the Grok monitor agent (39 countries/bodies). Paper/research sources gathered by the Grok monitor agent (47).",
   "sources": [
-    { "id": "ons-crime", "name": "ONS — Crime in England and Wales", "type": "official", "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/bulletins/crimeinenglandandwales/yearendingmarch2025" },
-    { "id": "ons-census", "name": "ONS — Census", "type": "official", "url": "https://www.ons.gov.uk/census" },
-    { "id": "govuk-hatecrime", "name": "gov.uk — Hate crime statistics collection", "type": "official", "url": "https://www.gov.uk/government/collections/hate-crime-statistics" },
-    { "id": "policeuk", "name": "data.police.uk — UK police street crime API", "type": "api", "url": "https://data.police.uk/api/crimes-street/all-crime?lat=51.5&lng=-0.1&date=2025-10" },
-    { "id": "fbi-cde", "name": "FBI — Crime Data Explorer / NIBRS", "type": "official", "url": "https://www.fbi.gov/services/cjis/ucr" },
-    { "id": "bjs", "name": "Bureau of Justice Statistics", "type": "official", "url": "https://www.bjs.gov/index.cfm?ty=tp&tid=106" },
-    { "id": "worldbank", "name": "World Bank open data", "type": "api", "url": "https://api.worldbank.org/v2/country/GBR/indicator/SP.POP.TOTL" },
-    { "id": "eurostat", "name": "Eurostat — official EU statistics API", "type": "api", "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a" },
-    { "id": "un-wpp", "name": "UN World Population Prospects", "type": "official", "url": "https://population.un.org/wpp/" },
-    { "id": "pew", "name": "Pew Research Center — Religion", "type": "official", "url": "https://www.pewresearch.org/religion/" },
-    { "id": "uscirf", "name": "USCIRF — US Commission on International Religious Freedom", "type": "official", "url": "https://www.uscirf.gov/" },
-    { "id": "osce", "name": "OSCE ODIHR — tolerance and non-discrimination", "type": "official", "url": "https://www.osce.org/odihr" },
-    { "id": "state-religion", "name": "US State Dept — International Religious Freedom Report", "type": "official", "url": "https://www.state.gov/" },
-    { "id": "uscensus", "name": "US Census Bureau", "type": "official", "url": "https://www.census.gov/" },
-    { "id": "abs-au", "name": "Australian Bureau of Statistics", "type": "official", "url": "https://www.abs.gov.au/" },
-    { "id": "statcan-ca", "name": "Statistics Canada", "type": "official", "url": "https://www.statcan.gc.ca/" },
-    { "id": "destatis-de", "name": "Destatis — German Federal Statistical Office", "type": "official", "url": "https://www.destatis.de/EN/" },
-    { "id": "insee-fr", "name": "INSEE — French National Institute of Statistics", "type": "official", "url": "https://www.insee.fr/" },
-    { "id": "stat-go-jp", "name": "Statistics Bureau of Japan", "type": "official", "url": "https://www.stat.go.jp/english/" },
-    { "id": "arxiv", "name": "arXiv — open-access research papers", "type": "paper", "url": "http://export.arxiv.org/api/query?search_query=all:religious+crime&max_results=1" },
-    { "id": "crossref", "name": "Crossref — academic paper metadata (all disciplines)", "type": "paper", "url": "https://api.crossref.org/works?query=religion+and+crime&rows=1" }
+    {
+      "id": "ons-crime",
+      "name": "ONS — Crime in England and Wales",
+      "type": "official",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/bulletins/crimeinenglandandwales/yearendingmarch2025"
+    },
+    {
+      "id": "ons-census",
+      "name": "ONS — Census",
+      "type": "official",
+      "url": "https://www.ons.gov.uk/census"
+    },
+    {
+      "id": "govuk-hatecrime",
+      "name": "gov.uk — Hate crime statistics collection",
+      "type": "official",
+      "url": "https://www.gov.uk/government/collections/hate-crime-statistics"
+    },
+    {
+      "id": "policeuk",
+      "name": "data.police.uk — UK police street crime API",
+      "type": "api",
+      "url": "https://data.police.uk/api/crimes-street/all-crime?lat=51.5&lng=-0.1&date=2025-10"
+    },
+    {
+      "id": "fbi-cde",
+      "name": "FBI — Crime Data Explorer / NIBRS",
+      "type": "official",
+      "url": "https://www.fbi.gov/services/cjis/ucr"
+    },
+    {
+      "id": "bjs",
+      "name": "Bureau of Justice Statistics",
+      "type": "official",
+      "url": "https://www.bjs.gov/index.cfm?ty=tp&tid=106"
+    },
+    {
+      "id": "worldbank",
+      "name": "World Bank open data",
+      "type": "api",
+      "url": "https://api.worldbank.org/v2/country/GBR/indicator/SP.POP.TOTL"
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat — official EU statistics API",
+      "type": "api",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a"
+    },
+    {
+      "id": "un-wpp",
+      "name": "UN World Population Prospects",
+      "type": "official",
+      "url": "https://population.un.org/wpp/"
+    },
+    {
+      "id": "pew",
+      "name": "Pew Research Center — Religion",
+      "type": "official",
+      "url": "https://www.pewresearch.org/religion/"
+    },
+    {
+      "id": "uscirf",
+      "name": "USCIRF — US Commission on International Religious Freedom",
+      "type": "official",
+      "url": "https://www.uscirf.gov/"
+    },
+    {
+      "id": "osce",
+      "name": "OSCE ODIHR — tolerance and non-discrimination",
+      "type": "official",
+      "url": "https://www.osce.org/odihr"
+    },
+    {
+      "id": "state-religion",
+      "name": "US State Dept — International Religious Freedom Report",
+      "type": "official",
+      "url": "https://www.state.gov/"
+    },
+    {
+      "id": "uscensus",
+      "name": "US Census Bureau",
+      "type": "official",
+      "url": "https://www.census.gov/"
+    },
+    {
+      "id": "abs-au",
+      "name": "Australian Bureau of Statistics",
+      "type": "official",
+      "url": "https://www.abs.gov.au/"
+    },
+    {
+      "id": "statcan-ca",
+      "name": "Statistics Canada",
+      "type": "official",
+      "url": "https://www.statcan.gc.ca/"
+    },
+    {
+      "id": "destatis-de",
+      "name": "Destatis — German Federal Statistical Office",
+      "type": "official",
+      "url": "https://www.destatis.de/EN/"
+    },
+    {
+      "id": "insee-fr",
+      "name": "INSEE — French National Institute of Statistics",
+      "type": "official",
+      "url": "https://www.insee.fr/"
+    },
+    {
+      "id": "stat-go-jp",
+      "name": "Statistics Bureau of Japan",
+      "type": "official",
+      "url": "https://www.stat.go.jp/english/"
+    },
+    {
+      "id": "arxiv",
+      "name": "arXiv — open-access research papers",
+      "type": "paper",
+      "url": "http://export.arxiv.org/api/query?search_query=all:religious+crime&max_results=1"
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref — academic paper metadata (all disciplines)",
+      "type": "paper",
+      "url": "https://api.crossref.org/works?query=religion+and+crime&rows=1"
+    },
+    {
+      "id": "mospi-religion-in",
+      "name": "MoSPI — Census of India data on religion",
+      "type": "official",
+      "url": "https://www.mospi.gov.in/sites/default/files/national_data_bank/census_data_pro/Religion-2001/index.html",
+      "country": "India"
+    },
+    {
+      "id": "ncrb-cii-in",
+      "name": "National Crime Records Bureau — Crime in India",
+      "type": "official",
+      "url": "https://www.ncrb.mha.gov.in/crime-in-india",
+      "country": "India"
+    },
+    {
+      "id": "pbs-pk",
+      "name": "Pakistan Bureau of Statistics",
+      "type": "official",
+      "url": "https://www.pbs.gov.pk/",
+      "country": "Pakistan"
+    },
+    {
+      "id": "bps-religion-id",
+      "name": "BPS-Statistics Indonesia — Population by religion",
+      "type": "official",
+      "url": "https://www.bps.go.id/id/statistics-table/2/ODgjMg==/population-by-religion.html",
+      "country": "Indonesia"
+    },
+    {
+      "id": "nbs-ng",
+      "name": "National Bureau of Statistics (Nigeria)",
+      "type": "official",
+      "url": "https://nigerianstat.gov.ng/",
+      "country": "Nigeria"
+    },
+    {
+      "id": "capmas-pub-eg",
+      "name": "CAPMAS — Central Agency for Public Mobilization and Statistics, publications",
+      "type": "official",
+      "url": "https://capmas.gov.eg/publications",
+      "country": "Egypt"
+    },
+    {
+      "id": "tuik-portal-tr",
+      "name": "Turkish Statistical Institute (TÜİK) — Data Portal",
+      "type": "official",
+      "url": "https://veriportali.tuik.gov.tr/",
+      "country": "Turkey"
+    },
+    {
+      "id": "gastat-sa",
+      "name": "General Authority for Statistics (GASTAT)",
+      "type": "official",
+      "url": "https://www.stats.gov.sa/en/home",
+      "country": "Saudi Arabia"
+    },
+    {
+      "id": "statssa-religion-za",
+      "name": "Statistics South Africa — religious affiliation",
+      "type": "official",
+      "url": "https://www.statssa.gov.za/?p=18173",
+      "country": "South Africa"
+    },
+    {
+      "id": "ibge-sidra-religions-br",
+      "name": "IBGE SIDRA — 2022 Census, religions (preliminary sample)",
+      "type": "official",
+      "url": "https://sidra.ibge.gov.br/pesquisa/censo-demografico/demografico-2022/amostra-religioes",
+      "country": "Brazil"
+    },
+    {
+      "id": "kosis-kr",
+      "name": "KOSIS — Korean Statistical Information Service",
+      "type": "official",
+      "url": "https://kosis.kr/eng/",
+      "country": "South Korea"
+    },
+    {
+      "id": "opendosm-my",
+      "name": "OpenDOSM — Department of Statistics Malaysia open data",
+      "type": "official",
+      "url": "https://open.dosm.gov.my/",
+      "country": "Malaysia"
+    },
+    {
+      "id": "singstat-religion-sg",
+      "name": "Singapore Department of Statistics — Religion",
+      "type": "official",
+      "url": "https://www.singstat.gov.sg/find-data/explore-data-themes/population/religion/our-data-explained",
+      "country": "Singapore"
+    },
+    {
+      "id": "psa-pop-ph",
+      "name": "Philippine Statistics Authority — Population and Housing",
+      "type": "official",
+      "url": "https://psa.gov.ph/statistics/population-and-housing",
+      "country": "Philippines"
+    },
+    {
+      "id": "gss-census-gh",
+      "name": "Ghana Statistical Service — Population and Housing Census",
+      "type": "official",
+      "url": "https://statsghana.gov.gh/census-surveys/population-housing-census",
+      "country": "Ghana"
+    },
+    {
+      "id": "hcp-bds-ma",
+      "name": "Haut-Commissariat au Plan — statistical database",
+      "type": "official",
+      "url": "https://bds.hcp.ma/",
+      "country": "Morocco"
+    },
+    {
+      "id": "inegi-mx",
+      "name": "INEGI — National Institute of Statistics and Geography",
+      "type": "official",
+      "url": "https://www.inegi.org.mx/",
+      "country": "Mexico"
+    },
+    {
+      "id": "indec-ar",
+      "name": "INDEC — National Institute of Statistics and Censuses",
+      "type": "official",
+      "url": "https://www.indec.gob.ar/",
+      "country": "Argentina"
+    },
+    {
+      "id": "dane-co",
+      "name": "DANE — National Administrative Department of Statistics",
+      "type": "official",
+      "url": "https://www.dane.gov.co/",
+      "country": "Colombia"
+    },
+    {
+      "id": "ine-cl",
+      "name": "INE Chile — National Institute of Statistics",
+      "type": "official",
+      "url": "https://www.ine.gob.cl/",
+      "country": "Chile"
+    },
+    {
+      "id": "istat-db-it",
+      "name": "Istat — statistical databases",
+      "type": "official",
+      "url": "https://www.istat.it/en/data/databases/",
+      "country": "Italy"
+    },
+    {
+      "id": "ine-es",
+      "name": "INE — Instituto Nacional de Estadística",
+      "type": "official",
+      "url": "https://www.ine.es/",
+      "country": "Spain"
+    },
+    {
+      "id": "cbs-figures-nl",
+      "name": "Statistics Netherlands (CBS) — figures",
+      "type": "official",
+      "url": "https://www.cbs.nl/en-gb/figures",
+      "country": "Netherlands"
+    },
+    {
+      "id": "bra-stats-se",
+      "name": "Swedish National Council for Crime Prevention (Brå) — judicial statistics",
+      "type": "official",
+      "url": "https://bra.se/english/statistics/statistics-from-the-judicial-system",
+      "country": "Sweden"
+    },
+    {
+      "id": "scb-se",
+      "name": "Statistics Sweden (SCB)",
+      "type": "official",
+      "url": "https://www.scb.se/en/",
+      "country": "Sweden"
+    },
+    {
+      "id": "bka-pmk-de",
+      "name": "Bundeskriminalamt — politically motivated crime statistics",
+      "type": "official",
+      "url": "https://www.bka.de/DE/UnsereAufgaben/Deliktsbereiche/PMK/PMKZahlen/PMKZahlen.html",
+      "country": "Germany"
+    },
+    {
+      "id": "ssb-no",
+      "name": "Statistics Norway (SSB)",
+      "type": "official",
+      "url": "https://www.ssb.no/en",
+      "country": "Norway"
+    },
+    {
+      "id": "dst-dk",
+      "name": "Statistics Denmark",
+      "type": "official",
+      "url": "https://www.dst.dk/en",
+      "country": "Denmark"
+    },
+    {
+      "id": "statfi-fi",
+      "name": "Statistics Finland",
+      "type": "official",
+      "url": "https://stat.fi/index_en.html",
+      "country": "Finland"
+    },
+    {
+      "id": "bfs-ch",
+      "name": "Swiss Federal Statistical Office (FSO)",
+      "type": "official",
+      "url": "https://www.bfs.admin.ch/bfs/en/home.html",
+      "country": "Switzerland"
+    },
+    {
+      "id": "statistik-at",
+      "name": "Statistics Austria",
+      "type": "official",
+      "url": "https://www.statistik.at/en",
+      "country": "Austria"
+    },
+    {
+      "id": "gus-pl",
+      "name": "Statistics Poland (GUS)",
+      "type": "official",
+      "url": "https://stat.gov.pl/en/",
+      "country": "Poland"
+    },
+    {
+      "id": "statbel-be",
+      "name": "Statbel — Belgian statistical office",
+      "type": "official",
+      "url": "https://statbel.fgov.be/en",
+      "country": "Belgium"
+    },
+    {
+      "id": "ine-pt",
+      "name": "Statistics Portugal (INE)",
+      "type": "official",
+      "url": "https://www.ine.pt/",
+      "country": "Portugal"
+    },
+    {
+      "id": "czso-cz",
+      "name": "Czech Statistical Office",
+      "type": "official",
+      "url": "https://www.czso.cz/csu/czso/home",
+      "country": "Czechia"
+    },
+    {
+      "id": "elstat-gr",
+      "name": "Hellenic Statistical Authority (ELSTAT)",
+      "type": "official",
+      "url": "https://www.statistics.gr/en/home",
+      "country": "Greece"
+    },
+    {
+      "id": "ksh-hu",
+      "name": "Hungarian Central Statistical Office (KSH)",
+      "type": "official",
+      "url": "https://www.ksh.hu/",
+      "country": "Hungary"
+    },
+    {
+      "id": "cso-religion-ie",
+      "name": "Central Statistics Office — Census 2022 religion",
+      "type": "official",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-cpp5/censusofpopulation2022profile5-diversitymigrationethnicityirishtravellersreligion/religion/",
+      "country": "Ireland"
+    },
+    {
+      "id": "statsnz-religion-nz",
+      "name": "Stats NZ — Religion",
+      "type": "official",
+      "url": "https://www.stats.govt.nz/topics/religion/",
+      "country": "New Zealand"
+    },
+    {
+      "id": "arxiv-socph",
+      "name": "arXiv API — physics.soc-ph category, religion",
+      "type": "paper",
+      "url": "http://export.arxiv.org/api/query?search_query=cat:physics.soc-ph+AND+all:religion&start=0&max_results=1"
+    },
+    {
+      "id": "arxiv-hate-crime",
+      "name": "arXiv API — hate crime and religion",
+      "type": "paper",
+      "url": "http://export.arxiv.org/api/query?search_query=all:%22hate+crime%22+AND+all:religion&start=0&max_results=1"
+    },
+    {
+      "id": "crossref-hate-crime",
+      "name": "Crossref REST API — religious hate crime",
+      "type": "paper",
+      "url": "https://api.crossref.org/works?query.title=%22hate%20crime%22&query.bibliographic=religion&rows=1&select=DOI,title,container-title"
+    },
+    {
+      "id": "openalex-hate-crime",
+      "name": "OpenAlex — religious hate crime",
+      "type": "paper",
+      "url": "https://api.openalex.org/works?search=%22religious%20hate%20crime%22&per-page=1&select=display_name,publication_year"
+    },
+    {
+      "id": "openalex-demography",
+      "name": "OpenAlex — demographic change and religion",
+      "type": "paper",
+      "url": "https://api.openalex.org/works?search=demographic%20change%20religion&per-page=1&select=display_name,publication_year"
+    },
+    {
+      "id": "doaj-hate-crime",
+      "name": "DOAJ article search — hate crime",
+      "type": "paper",
+      "url": "https://doaj.org/api/search/articles/bibjson.title:%22hate%20crime%22?page=1&pageSize=1"
+    },
+    {
+      "id": "doaj-criminology",
+      "name": "DOAJ journal search — criminology",
+      "type": "paper",
+      "url": "https://doaj.org/api/search/journals/criminology?page=1&pageSize=1"
+    },
+    {
+      "id": "europepmc-hate-crime",
+      "name": "Europe PMC — hate crime and religion",
+      "type": "paper",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22hate%20crime%22%20AND%20religion&format=json&pageSize=1&resultType=lite"
+    },
+    {
+      "id": "socarxiv",
+      "name": "SocArXiv preprints (OSF API)",
+      "type": "paper",
+      "url": "https://api.osf.io/v2/providers/preprints/socarxiv/preprints/?page%5Bsize%5D=1"
+    },
+    {
+      "id": "hal-religion",
+      "name": "HAL open archive — religion, crime, and demography",
+      "type": "paper",
+      "url": "https://api.archives-ouvertes.fr/search/?q=title_t:%22religion%22%20AND%20(title_t:%22crime%22%20OR%20title_t:%22d%C3%A9mographie%22)&rows=1&wt=json"
+    },
+    {
+      "id": "plos-hate-crime",
+      "name": "PLOS Search API — hate crime",
+      "type": "paper",
+      "url": "https://api.plos.org/search?q=title:%22hate%20crime%22%20AND%20religion&fl=id,title&rows=1&wt=json"
+    },
+    {
+      "id": "openaire-hate-crime",
+      "name": "OpenAIRE publications search — hate crime and religion",
+      "type": "paper",
+      "url": "https://api.openaire.eu/search/publications?title=%22hate%20crime%22&keywords=religion&format=json&size=1"
+    },
+    {
+      "id": "pubmed-hate-crime",
+      "name": "PubMed E-utilities — hate crime and religion",
+      "type": "paper",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22hate%20crime%22%5BTitle%5D%20AND%20religion&retmode=json&retmax=1"
+    },
+    {
+      "id": "dataverse-religion",
+      "name": "Harvard Dataverse — religion and demography datasets",
+      "type": "paper",
+      "url": "https://dataverse.harvard.edu/api/search?q=title:%22religion%22%20AND%20demograph*&type=dataset&per_page=1"
+    },
+    {
+      "id": "core",
+      "name": "CORE — open access research papers",
+      "type": "paper",
+      "url": "https://core.ac.uk/"
+    },
+    {
+      "id": "base",
+      "name": "BASE — Bielefeld Academic Search Engine",
+      "type": "paper",
+      "url": "https://www.base-search.net/"
+    },
+    {
+      "id": "zenodo",
+      "name": "Zenodo records API — religion and crime",
+      "type": "paper",
+      "url": "https://zenodo.org/api/records?q=religion%20AND%20crime&size=1"
+    },
+    {
+      "id": "crimrxiv",
+      "name": "CrimRxiv — criminology preprint server",
+      "type": "paper",
+      "url": "https://www.crimrxiv.com/"
+    },
+    {
+      "id": "pew-religion-datasets",
+      "name": "Pew Research Center — Religion datasets",
+      "type": "paper",
+      "url": "https://www.pewresearch.org/religion-datasets/"
+    },
+    {
+      "id": "pew-global-religious-futures",
+      "name": "Pew Research Center — Global Religious Futures dataset, 2010–2070",
+      "type": "paper",
+      "url": "https://www.pewresearch.org/dataset/global-religious-futures-dataset-estimates-and-projections-for-2010-2070/"
+    },
+    {
+      "id": "arda",
+      "name": "Association of Religion Data Archives — data archive",
+      "type": "paper",
+      "url": "https://www.thearda.com/data-archive/browse-categories"
+    },
+    {
+      "id": "us-religion-census",
+      "name": "U.S. Religion Census",
+      "type": "paper",
+      "url": "https://www.usreligioncensus.org/"
+    },
+    {
+      "id": "gtd",
+      "name": "Global Terrorism Database — START, University of Maryland",
+      "type": "paper",
+      "url": "https://www.start.umd.edu/research-projects/global-terrorism-database-gtd"
+    },
+    {
+      "id": "wvs",
+      "name": "World Values Survey",
+      "type": "paper",
+      "url": "https://www.worldvaluessurvey.org/wvs.jsp"
+    },
+    {
+      "id": "ess",
+      "name": "European Social Survey — data portal",
+      "type": "paper",
+      "url": "https://www.europeansocialsurvey.org/data-portal"
+    },
+    {
+      "id": "evs",
+      "name": "European Values Study",
+      "type": "paper",
+      "url": "https://europeanvaluesstudy.eu/"
+    },
+    {
+      "id": "gss",
+      "name": "General Social Survey (NORC)",
+      "type": "paper",
+      "url": "https://gss.norc.org/"
+    },
+    {
+      "id": "ipums-international",
+      "name": "IPUMS International — census microdata",
+      "type": "paper",
+      "url": "https://international.ipums.org/international/"
+    },
+    {
+      "id": "icpsr",
+      "name": "ICPSR — social science data archive",
+      "type": "paper",
+      "url": "https://www.icpsr.umich.edu/web/pages/ICPSR/index.html"
+    },
+    {
+      "id": "gesis",
+      "name": "GESIS — Leibniz Institute for the Social Sciences",
+      "type": "paper",
+      "url": "https://www.gesis.org/en/home"
+    },
+    {
+      "id": "prri",
+      "name": "Public Religion Research Institute",
+      "type": "paper",
+      "url": "https://www.prri.org/"
+    },
+    {
+      "id": "csusb-hate",
+      "name": "Center for the Study of Hate and Extremism (CSUSB)",
+      "type": "paper",
+      "url": "https://www.csusb.edu/hate-and-extremism-center"
+    },
+    {
+      "id": "crex",
+      "name": "C-REX — Center for Research on Extremism, University of Oslo",
+      "type": "paper",
+      "url": "https://www.sv.uio.no/c-rex/english/"
+    },
+    {
+      "id": "gwu-extremism",
+      "name": "Program on Extremism, George Washington University",
+      "type": "paper",
+      "url": "https://extremism.gwu.edu/"
+    },
+    {
+      "id": "ncjrs",
+      "name": "NCJRS — National Criminal Justice Reference Service",
+      "type": "paper",
+      "url": "https://www.ojp.gov/ncjrs"
+    },
+    {
+      "id": "demographic-research",
+      "name": "Demographic Research (open-access journal, MPIDR)",
+      "type": "paper",
+      "url": "https://www.demographic-research.org/"
+    },
+    {
+      "id": "mpidr",
+      "name": "Max Planck Institute for Demographic Research",
+      "type": "paper",
+      "url": "https://www.demogr.mpg.de/en/"
+    },
+    {
+      "id": "cps",
+      "name": "Comparative Population Studies",
+      "type": "paper",
+      "url": "https://www.comparativepopulationstudies.de/"
+    },
+    {
+      "id": "ijcjsd",
+      "name": "International Journal for Crime, Justice and Social Democracy",
+      "type": "paper",
+      "url": "https://www.crimejusticejournal.com/"
+    },
+    {
+      "id": "jhs",
+      "name": "Journal of Hate Studies (Gonzaga University)",
+      "type": "paper",
+      "url": "https://repository.gonzaga.edu/jhs/"
+    },
+    {
+      "id": "perspectives-on-terrorism",
+      "name": "Perspectives on Terrorism",
+      "type": "paper",
+      "url": "https://pt.icct.nl/"
+    },
+    {
+      "id": "mdpi-religions",
+      "name": "Religions (MDPI, open access)",
+      "type": "paper",
+      "url": "https://www.mdpi.com/journal/religions"
+    },
+    {
+      "id": "rrr",
+      "name": "Review of Religious Research",
+      "type": "paper",
+      "url": "https://link.springer.com/journal/13644"
+    },
+    {
+      "id": "jssr",
+      "name": "Journal for the Scientific Study of Religion",
+      "type": "paper",
+      "url": "https://onlinelibrary.wiley.com/journal/14685906"
+    },
+    {
+      "id": "sociology-of-religion",
+      "name": "Sociology of Religion (Oxford University Press)",
+      "type": "paper",
+      "url": "https://academic.oup.com/socrel"
+    },
+    {
+      "id": "international-criminology",
+      "name": "International Criminology (Springer)",
+      "type": "paper",
+      "url": "https://link.springer.com/journal/43576"
+    },
+    {
+      "id": "jrv",
+      "name": "Journal of Religion and Violence",
+      "type": "paper",
+      "url": "https://www.pdcnet.org/jrv"
+    }
   ]
 }

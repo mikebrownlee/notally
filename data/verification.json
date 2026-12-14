@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T16:53:31+00:00",
+ "generated": "2026-12-14T17:09:33+00:00",
  "checkedDate": "2026-12-14",
  "sources": {
   "ons-crime": {
@@ -83,6 +83,350 @@
    "note": null
   },
   "crossref": {
+   "status": 200,
+   "note": null
+  },
+  "mospi-religion-in": {
+   "status": 200,
+   "note": null
+  },
+  "ncrb-cii-in": {
+   "status": 200,
+   "note": null
+  },
+  "pbs-pk": {
+   "status": 200,
+   "note": null
+  },
+  "bps-religion-id": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  },
+  "nbs-ng": {
+   "status": 200,
+   "note": null
+  },
+  "capmas-pub-eg": {
+   "status": 200,
+   "note": null
+  },
+  "tuik-portal-tr": {
+   "status": 200,
+   "note": null
+  },
+  "gastat-sa": {
+   "status": 200,
+   "note": null
+  },
+  "statssa-religion-za": {
+   "status": 200,
+   "note": null
+  },
+  "ibge-sidra-religions-br": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  },
+  "kosis-kr": {
+   "status": 200,
+   "note": null
+  },
+  "opendosm-my": {
+   "status": 200,
+   "note": null
+  },
+  "singstat-religion-sg": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  },
+  "psa-pop-ph": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  },
+  "gss-census-gh": {
+   "status": 200,
+   "note": null
+  },
+  "hcp-bds-ma": {
+   "status": 200,
+   "note": null
+  },
+  "inegi-mx": {
+   "status": 200,
+   "note": null
+  },
+  "indec-ar": {
+   "status": 200,
+   "note": null
+  },
+  "dane-co": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  },
+  "ine-cl": {
+   "status": 200,
+   "note": null
+  },
+  "istat-db-it": {
+   "status": 200,
+   "note": null
+  },
+  "ine-es": {
+   "status": 200,
+   "note": null
+  },
+  "cbs-figures-nl": {
+   "status": 200,
+   "note": null
+  },
+  "bra-stats-se": {
+   "status": 200,
+   "note": null
+  },
+  "scb-se": {
+   "status": 200,
+   "note": null
+  },
+  "bka-pmk-de": {
+   "status": 200,
+   "note": null
+  },
+  "ssb-no": {
+   "status": 200,
+   "note": null
+  },
+  "dst-dk": {
+   "status": 200,
+   "note": null
+  },
+  "statfi-fi": {
+   "status": 200,
+   "note": null
+  },
+  "bfs-ch": {
+   "status": 200,
+   "note": null
+  },
+  "statistik-at": {
+   "status": 200,
+   "note": null
+  },
+  "gus-pl": {
+   "status": 200,
+   "note": null
+  },
+  "statbel-be": {
+   "status": 200,
+   "note": null
+  },
+  "ine-pt": {
+   "status": 200,
+   "note": null
+  },
+  "czso-cz": {
+   "status": 200,
+   "note": null
+  },
+  "elstat-gr": {
+   "status": 200,
+   "note": null
+  },
+  "ksh-hu": {
+   "status": 200,
+   "note": null
+  },
+  "cso-religion-ie": {
+   "status": 200,
+   "note": null
+  },
+  "statsnz-religion-nz": {
+   "status": 200,
+   "note": null
+  },
+  "arxiv-socph": {
+   "status": 200,
+   "note": null
+  },
+  "arxiv-hate-crime": {
+   "status": 200,
+   "note": null
+  },
+  "crossref-hate-crime": {
+   "status": 200,
+   "note": null
+  },
+  "openalex-hate-crime": {
+   "status": 200,
+   "note": null
+  },
+  "openalex-demography": {
+   "status": 200,
+   "note": null
+  },
+  "doaj-hate-crime": {
+   "status": 200,
+   "note": null
+  },
+  "doaj-criminology": {
+   "status": 200,
+   "note": null
+  },
+  "europepmc-hate-crime": {
+   "status": 200,
+   "note": null
+  },
+  "socarxiv": {
+   "status": 200,
+   "note": null
+  },
+  "hal-religion": {
+   "status": 200,
+   "note": null
+  },
+  "plos-hate-crime": {
+   "status": 200,
+   "note": null
+  },
+  "openaire-hate-crime": {
+   "status": 200,
+   "note": null
+  },
+  "pubmed-hate-crime": {
+   "status": 200,
+   "note": null
+  },
+  "dataverse-religion": {
+   "status": 200,
+   "note": null
+  },
+  "core": {
+   "status": 200,
+   "note": null
+  },
+  "base": {
+   "status": 200,
+   "note": null
+  },
+  "zenodo": {
+   "status": 200,
+   "note": null
+  },
+  "crimrxiv": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  },
+  "pew-religion-datasets": {
+   "status": 200,
+   "note": null
+  },
+  "pew-global-religious-futures": {
+   "status": 200,
+   "note": null
+  },
+  "arda": {
+   "status": 200,
+   "note": null
+  },
+  "us-religion-census": {
+   "status": 200,
+   "note": null
+  },
+  "gtd": {
+   "status": 200,
+   "note": null
+  },
+  "wvs": {
+   "status": 200,
+   "note": null
+  },
+  "ess": {
+   "status": 200,
+   "note": null
+  },
+  "evs": {
+   "status": 200,
+   "note": null
+  },
+  "gss": {
+   "status": 200,
+   "note": null
+  },
+  "ipums-international": {
+   "status": 200,
+   "note": null
+  },
+  "icpsr": {
+   "status": 200,
+   "note": null
+  },
+  "gesis": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  },
+  "prri": {
+   "status": 200,
+   "note": null
+  },
+  "csusb-hate": {
+   "status": 200,
+   "note": null
+  },
+  "crex": {
+   "status": 200,
+   "note": null
+  },
+  "gwu-extremism": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  },
+  "ncjrs": {
+   "status": 200,
+   "note": null
+  },
+  "demographic-research": {
+   "status": 200,
+   "note": null
+  },
+  "mpidr": {
+   "status": 200,
+   "note": null
+  },
+  "cps": {
+   "status": 200,
+   "note": null
+  },
+  "ijcjsd": {
+   "status": 200,
+   "note": null
+  },
+  "jhs": {
+   "status": 200,
+   "note": null
+  },
+  "perspectives-on-terrorism": {
+   "status": 200,
+   "note": null
+  },
+  "mdpi-religions": {
+   "status": 200,
+   "note": null
+  },
+  "rrr": {
+   "status": 200,
+   "note": null
+  },
+  "jssr": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  },
+  "sociology-of-religion": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  },
+  "international-criminology": {
+   "status": 200,
+   "note": null
+  },
+  "jrv": {
    "status": 200,
    "note": null
   }
