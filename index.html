@@ -14,6 +14,8 @@
   <div class="tagline">We count what they don't. Every number sourced. Every gap named.</div>
   <nav>
     <a href="#live">Live feed</a>
+    <a href="#eurostat">Eurostat</a>
+    <a href="#world">World</a>
     <a href="#ledger">Ledger</a>
     <a href="#gaps">Gap register</a>
     <a href="#method">Method</a>
@@ -27,6 +29,20 @@
   <p class="note">We query official police data feeds right now. If a feed returns nothing for a category that should exist — that absence is recorded as a gap, not ignored.</p>
   <div id="probe-status" class="status">Querying official feeds…</div>
   <div id="probe-results"></div>
+</section>
+
+<section id="eurostat" class="panel">
+  <h2>Eurostat <span class="sub">official EU statistics, queried live</span></h2>
+  <p class="note">Unemployment rate (15–64, Eurostat une_rt_a) — official EU data pulled directly from the Eurostat API in your browser.</p>
+  <div id="eurostat-status" class="status">Querying Eurostat…</div>
+  <div id="eurostat-results"></div>
+</section>
+
+<section id="world" class="panel">
+  <h2>World <span class="sub">population, from official national sources via the World Bank</span></h2>
+  <p class="note">Refreshed nightly by our pipeline. Every figure links to its World Bank / national statistics source.</p>
+  <div id="world-status" class="status">Loading…</div>
+  <div id="world-results"></div>
 </section>
 
 <section id="ledger" class="panel">

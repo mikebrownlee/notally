@@ -143,7 +143,7 @@ const GAPS = [
   {
     title: "Feeds that quietly drop categories",
     status: "warn",
-    desc: "Live finding: data.police.uk no longer exposes hate-crime as a filterable category even though the API documents it. We record such absences.",
+    desc: "Live findings: data.police.uk no longer exposes hate-crime as a filterable category; Eurostat's asylum-applicant datasets (migr_asyapp, migr_asyappctzm) return empty via the API. We record such absences.",
     plan: "Automated feed health checks; every dropped category becomes a named gap.",
   },
 ];
@@ -165,3 +165,64 @@ function card(e) {
 
 render();
 probe();
+eurostatPanel();
+worldPanel();
+
+// ---- Eurostat live panel (CORS-enabled official EU API) ----
+const EU_GEO = [
+  ["DE", "Germany"], ["FR", "France"], ["IT", "Italy"], ["ES", "Spain"],
+  ["PL", "Poland"], ["NL", "Netherlands"], ["SE", "Sweden"], ["IE", "Ireland"],
+  ["PT", "Portugal"], ["GR", "Greece"],
+];
+
+async function eurostatPanel() {
+  const status = document.getElementById("eurostat-status");
+  const results = document.getElementById("eurostat-results");
+  try {
+    const geos = EU_GEO.map(([c]) => `geo=${c}`).join("&");
+    const url = `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?format=JSON&lang=en&time=2024&${geos}&age=Y20-64&sex=T&unit=PC_ACT`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    const geoIdx = d.dimension.geo.category.index;
+    const nameOf = Object.fromEntries(EU_GEO);
+    const rows = Object.entries(geoIdx)
+      .map(([code, i]) => ({ code, name: nameOf[code] || code, value: d.value[String(i)] }))
+      .filter(x => x.value != null)
+      .sort((a, b) => b.value - a.value);
+    if (!rows.length) throw new Error("empty");
+    status.className = "status done";
+    status.textContent = "Eurostat une_rt_a — unemployment rate, ages 20–64, 2024, % of labour force. Live from ec.europa.eu.";
+    results.innerHTML = rows.map(x =>
+      `<div class="probe-row"><span>${x.name}</span><span class="num">${x.value}%</span></div>`).join("");
+  } catch (e) {
+    status.className = "status err";
+    status.textContent = "Eurostat unreachable — official source: https://ec.europa.eu/eurostat (dataset une_rt_a)";
+  }
+}
+
+// ---- World population (nightly pipeline from World Bank) ----
+async function worldPanel() {
+  const status = document.getElementById("world-status");
+  const results = document.getElementById("world-results");
+  try {
+    const r = await fetch("data/world.json");
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    status.className = "status done";
+    status.textContent = `Source: ${d.source}. Generated ${d.generated} by our nightly pipeline. <a href="${d.sourceUrl}" target="_blank" rel="noopener">data.worldbank.org</a>`;
+    const rows = Object.values(d.countries)
+      .filter(c => c["SP.POP.TOTL"] && c["SP.POP.TOTL"].value != null)
+      .sort((a, b) => b["SP.POP.TOTL"].value - a["SP.POP.TOTL"].value);
+    results.innerHTML = `<div class="probe-row head"><span>Country</span><span class="num">Population</span><span class="num">Growth %/yr</span></div>` +
+      rows.map(c => {
+        const pop = c["SP.POP.TOTL"].value;
+        const grow = c["SP.POP.GROW"] && c["SP.POP.GROW"].value != null ? c["SP.POP.GROW"].value.toFixed(2) : "—";
+        const name = c.name || c.iso3;
+        return `<div class="probe-row"><span>${name} (${c["SP.POP.TOTL"].year})</span><span class="num">${pop.toLocaleString("en-GB")}</span><span class="num">${grow}</span></div>`;
+      }).join("");
+  } catch (e) {
+    status.className = "status err";
+    status.textContent = "data/world.json not generated yet — run fetch_world_data.py or wait for the nightly pipeline.";
+  }
+}
