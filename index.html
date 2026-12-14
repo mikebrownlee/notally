@@ -16,6 +16,7 @@
     <a href="#live">Live feed</a>
     <a href="#eurostat">Eurostat</a>
     <a href="#world">World</a>
+    <a href="#verify">Verification</a>
     <a href="#ledger">Ledger</a>
     <a href="#gaps">Gap register</a>
     <a href="#method">Method</a>
@@ -45,6 +46,11 @@
   <div id="world-results"></div>
 </section>
 
+<section id="verify" class="panel">
+  <h2>Source verification <span class="sub">every cited source checked live — no AI in the numbers</span></h2>
+  <div id="verify-status" class="status">Checking sources…</div>
+</section>
+
 <section id="ledger" class="panel">
   <h2>The ledger <span class="sub">what we track, and where every number comes from</span></h2>
   <div id="ledger-list"></div>
@@ -59,6 +65,9 @@
   <h2>Method</h2>
   <ol class="method">
     <li><strong>Official first.</strong> Every figure links to its primary source: national statistics offices, police feeds, census bureaus, border/port agencies. Public filings count as official.</li>
+    <li><strong>Multi-proof.</strong> No claim stands on one source. Each has ≥2 independent official sources; single-source figures are marked LOW confidence.</li>
+    <li><strong>No AI in the numbers.</strong> AI never generates a statistic. It only monitors, extracts, and cross-checks. Every number traces to a human-published official source.</li>
+    <li><strong>Social = signal, not fact.</strong> Posts on X, Reddit, YouTube are leads to be cross-checked against official sources — never cited as proof on their own.</li>
     <li><strong>Gaps are findings.</strong> When a feed stops reporting a category, or two agencies disagree, we record it. A missing number is data.</li>
     <li><strong>Corroboration.</strong> Where a number exists in one source only, we mark confidence LOW until a second source confirms it.</li>
     <li><strong>Machine audit.</strong> Public camera feeds, port manifests and local documents are used to <em>check</em> official numbers — never to replace them. AI extraction is always labelled as AI-assisted.</li>

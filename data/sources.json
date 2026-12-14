@@ -1,0 +1,18 @@
+{
+  "note": "Every source NoTally cites. 'official' = government/national-statistics body. 'api' = machine-readable official feed. 'social' = social platform, used only as a signal to be cross-checked, never as a primary fact.",
+  "sources": [
+    { "id": "ons-crime", "name": "ONS — Crime in England and Wales", "type": "official", "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/bulletins/crimeinenglandandwales/yearendingmarch2025" },
+    { "id": "ons-census", "name": "ONS — Census", "type": "official", "url": "https://www.ons.gov.uk/census" },
+    { "id": "govuk-hatecrime", "name": "gov.uk — Hate crime statistics collection", "type": "official", "url": "https://www.gov.uk/government/collections/hate-crime-statistics" },
+    { "id": "policeuk", "name": "data.police.uk — UK police street crime API", "type": "api", "url": "https://data.police.uk/api/crimes-street/all-crime?lat=51.5&lng=-0.1&date=2025-10" },
+    { "id": "fbi-cde", "name": "FBI — Crime Data Explorer / NIBRS", "type": "official", "url": "https://www.fbi.gov/services/cjis/ucr" },
+    { "id": "bjs", "name": "Bureau of Justice Statistics", "type": "official", "url": "https://www.bjs.gov/index.cfm?ty=tp&tid=106" },
+    { "id": "worldbank", "name": "World Bank open data", "type": "api", "url": "https://api.worldbank.org/v2/country/GBR/indicator/SP.POP.TOTL" },
+    { "id": "eurostat", "name": "Eurostat — official EU statistics API", "type": "api", "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a" },
+    { "id": "un-wpp", "name": "UN World Population Prospects", "type": "official", "url": "https://population.un.org/wpp/" },
+    { "id": "pew", "name": "Pew Research Center — Religion", "type": "official", "url": "https://www.pewresearch.org/religion/" },
+    { "id": "uscirf", "name": "USCIRF — US Commission on International Religious Freedom", "type": "official", "url": "https://www.uscirf.gov/" },
+    { "id": "osce", "name": "OSCE ODIHR — tolerance and non-discrimination", "type": "official", "url": "https://www.osce.org/odihr" },
+    { "id": "state-religion", "name": "US State Dept — International Religious Freedom Report", "type": "official", "url": "https://www.state.gov/" }
+  ]
+}
