@@ -1,0 +1,29 @@
+name: Nightly data refresh
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # 03:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch official data
+        run: python3 fetch_world_data.py
+      - name: Verify all cited sources
+        run: python3 verify_sources.py
+      - name: Commit changes
+        run: |
+          git config user.name "NoTally pipeline"
+          git config user.email "pipeline@notally.local"
+          git add data/world.json data/verification.json data/history.jsonl
+          git diff --staged --quiet || git commit -m "data: nightly refresh ($(date -u +%F))"
+          git push

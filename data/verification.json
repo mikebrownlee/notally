@@ -1,0 +1,58 @@
+{
+ "generated": "2026-12-14T16:36:36+00:00",
+ "checkedDate": "2026-12-14",
+ "sources": {
+  "ons-crime": {
+   "status": 200,
+   "note": null
+  },
+  "ons-census": {
+   "status": 200,
+   "note": null
+  },
+  "govuk-hatecrime": {
+   "status": 200,
+   "note": null
+  },
+  "policeuk": {
+   "status": 200,
+   "note": null
+  },
+  "fbi-cde": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  },
+  "bjs": {
+   "status": 200,
+   "note": null
+  },
+  "worldbank": {
+   "status": 200,
+   "note": null
+  },
+  "eurostat": {
+   "status": 200,
+   "note": null
+  },
+  "un-wpp": {
+   "status": 200,
+   "note": null
+  },
+  "pew": {
+   "status": 200,
+   "note": null
+  },
+  "uscirf": {
+   "status": 200,
+   "note": null
+  },
+  "osce": {
+   "status": 200,
+   "note": null
+  },
+  "state-religion": {
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
+  }
+ }
+}
