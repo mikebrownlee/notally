@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoTally — we count what they don't</title>
+<meta name="description" content="Independent, source-backed monitoring of the numbers governments don't publish: religiously-motivated attacks, population shifts, crime, and migration — worldwide.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wordmark">NO<span class="slash">/</span>TALLY</div>
+  <div class="tagline">We count what they don't. Every number sourced. Every gap named.</div>
+  <nav>
+    <a href="#live">Live feed</a>
+    <a href="#ledger">Ledger</a>
+    <a href="#gaps">Gap register</a>
+    <a href="#method">Method</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="live" class="panel">
+  <h2>Live probe <span class="sub">pulled directly from public feeds, in your browser</span></h2>
+  <p class="note">We query official police data feeds right now. If a feed returns nothing for a category that should exist — that absence is recorded as a gap, not ignored.</p>
+  <div id="probe-status" class="status">Querying official feeds…</div>
+  <div id="probe-results"></div>
+</section>
+
+<section id="ledger" class="panel">
+  <h2>The ledger <span class="sub">what we track, and where every number comes from</span></h2>
+  <div id="ledger-list"></div>
+</section>
+
+<section id="gaps" class="panel">
+  <h2>Gap register <span class="sub">what nobody counts — and how we will</span></h2>
+  <div id="gap-list"></div>
+</section>
+
+<section id="method" class="panel">
+  <h2>Method</h2>
+  <ol class="method">
+    <li><strong>Official first.</strong> Every figure links to its primary source: national statistics offices, police feeds, census bureaus, border/port agencies. Public filings count as official.</li>
+    <li><strong>Gaps are findings.</strong> When a feed stops reporting a category, or two agencies disagree, we record it. A missing number is data.</li>
+    <li><strong>Corroboration.</strong> Where a number exists in one source only, we mark confidence LOW until a second source confirms it.</li>
+    <li><strong>Machine audit.</strong> Public camera feeds, port manifests and local documents are used to <em>check</em> official numbers — never to replace them. AI extraction is always labelled as AI-assisted.</li>
+    <li><strong>No edits, no spin.</strong> Corrections are published, dated, and visible.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <p>NoTally — independent data monitoring. Not affiliated with any government or agency.</p>
+  <p class="footnote">Data feeds used: data.police.uk (UK Home Office), ONS, US FBI NIBRS, UN World Population Prospects, Eurostat, national census bureaus. All sources public.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

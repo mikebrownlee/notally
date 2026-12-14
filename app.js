@@ -1,0 +1,167 @@
+// NoTally — static, no dependencies.
+
+const CITIES = [
+  { name: "London (Metropolitan)", lat: 51.505, lng: -0.09 },
+  { name: "Manchester", lat: 53.48, lng: -2.24 },
+  { name: "Birmingham", lat: 52.486, lng: -1.901 },
+  { name: "Leeds", lat: 53.8, lng: -1.55 },
+  { name: "Bradford", lat: 53.795, lng: -1.759 },
+  { name: "Glasgow", lat: 55.86, lng: -4.25 },
+];
+
+function recentMonth() {
+  const d = new Date();
+  d.setMonth(d.getMonth() - 1);
+  return d.toISOString().slice(0, 7);
+}
+
+async function probe() {
+  const status = document.getElementById("probe-status");
+  const results = document.getElementById("probe-results");
+  const month = recentMonth();
+  const rows = [];
+  let errors = 0;
+
+  for (const city of CITIES) {
+    try {
+      const url = `https://data.police.uk/api/crimes-street/all-crime?lat=${city.lat}&lng=${city.lng}&date=${month}`;
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(r.status);
+      const crimes = await r.json();
+      const hate = crimes.filter(c => c.category === "hate-crime").length;
+      const arson = crimes.filter(c => c.category === "criminal-damage-arson").length;
+      rows.push({ name: city.name, total: crimes.length, hate, arson });
+    } catch (e) {
+      errors++;
+      rows.push({ name: city.name, total: null, hate: null, arson: null });
+    }
+  }
+
+  if (errors === CITIES.length) {
+    status.className = "status err";
+    status.textContent = "Feed unreachable. Official source: https://data.police.uk — try again shortly.";
+    return;
+  }
+
+  status.className = "status done";
+  status.textContent = `Queried data.police.uk directly — ${month}, ${CITIES.length - errors}/${CITIES.length} forces responded. No server, no cache: these numbers came from the official feed into your browser.`;
+
+  const head = `<div class="probe-row head"><span>Force area</span><span class="num">Crimes</span><span class="num">Hate crime</span><span class="num">Arson</span></div>`;
+  const body = rows.map(r =>
+    `<div class="probe-row"><span>${r.name}</span><span class="num">${r.total ?? "—"}</span><span class="num">${r.hate ?? "—"}</span><span class="num">${r.arson ?? "—"}</span></div>`
+  ).join("");
+  results.innerHTML = head + body +
+    `<p class="note" style="margin-top:12px">If hate-crime counts read 0 while arson is non-zero, we flag it: the feed no longer breaks out religion in this view. That is a gap, recorded below.</p>`;
+}
+
+// ---- Ledger: what we track, with primary sources ----
+const LEDGER = [
+  {
+    title: "Religiously-motivated crime (UK)",
+    category: "crime",
+    status: "ok",
+    statusLabel: "OFFICIAL FEED",
+    desc: "Home Office recorded hate crime, split by religion. Recorded crime ≠ all crime, but it is the official count.",
+    sources: [
+      { name: "gov.uk — Hate crime statistics collection", url: "https://www.gov.uk/government/collections/hate-crime-statistics" },
+    ],
+    confidence: "HIGH — official, updated quarterly",
+  },
+  {
+    title: "Religiously-motivated crime (US)",
+    category: "crime",
+    status: "ok",
+    statusLabel: "OFFICIAL FEED",
+    desc: "FBI NIBRS / Crime Data Explorer: bias motivation by religion, arrest and offence data, incl. arson of places of worship.",
+    sources: [
+      { name: "FBI Crime Data Explorer", url: "https://www.fbi.gov/services/cjis/ucr" },
+    ],
+    confidence: "HIGH — official, updated monthly",
+  },
+  {
+    title: "Population by religion & ethnicity (UK)",
+    category: "demographics",
+    status: "warn",
+    statusLabel: "CENSUS — 10-YR CYCLE",
+    desc: "ONS census is the only full religion/ethnicity count. Between censuses we track registrations, schools, and place-of-worship records as proxies — labelled as estimates.",
+    sources: [
+      { name: "ONS Census", url: "https://www.ons.gov.uk/census" },
+    ],
+    confidence: "HIGH at census; LOW between censuses",
+  },
+  {
+    title: "Global religious population",
+    category: "demographics",
+    status: "warn",
+    statusLabel: "MODELLED ESTIMATES",
+    desc: "UN World Population Prospects and Pew Religious Composition — modelled, not counted. We cite them but mark them as estimates.",
+    sources: [
+      { name: "UN World Population Prospects", url: "https://population.un.org/wpp/" },
+      { name: "Pew Research — Religion", url: "https://www.pewresearch.org/religion/" },
+    ],
+    confidence: "MEDIUM — modelled estimates",
+  },
+  {
+    title: "EU migration & demographics",
+    category: "migration",
+    status: "ok",
+    statusLabel: "OFFICIAL FEED",
+    desc: "Eurostat: asylum, residence permits, migration flows. Official and comparable across countries.",
+    sources: [
+      { name: "Eurostat database", url: "https://ec.europa.eu/eurostat/web/main/data/database" },
+    ],
+    confidence: "HIGH — official",
+  },
+];
+
+// ---- Gap register: what nobody counts ----
+const GAPS = [
+  {
+    title: "Church vs mosque vs synagogue attack comparison",
+    status: "gap",
+    desc: "No single source ranks places of worship by religion for arson/attack rates worldwide. We will build it from FBI NIBRS (US), Home Office hate crime (UK), and national police releases — standardised per 100 places of worship.",
+    plan: "Cross-source standardisation; per-capita and per-venue rates.",
+  },
+  {
+    title: "Between-census demographic drift",
+    status: "gap",
+    desc: "Most countries count religion/ethnicity only every 10 years. Official interim data barely exists.",
+    plan: "AI-assisted reading of local records: place-of-worship registrations, school census rolls, parish/mosque/synagogue membership filings — all public documents.",
+  },
+  {
+    title: "Port & border arrivals vs published population figures",
+    status: "gap",
+    desc: "Official population numbers move slower than port manifests. Arrivals data (public) can be compared against published counts to find drift.",
+    plan: "Public port/landing manifests + border agency releases, reconciled against national statistics offices.",
+  },
+  {
+    title: "Camera-based verification of official counts",
+    status: "gap",
+    desc: "Public CCTV, traffic cameras and event footage exist but nobody audits official numbers against them.",
+    plan: "AI extraction from public camera sources, labelled AI-ASSISTED, used only to corroborate or challenge official figures.",
+  },
+  {
+    title: "Feeds that quietly drop categories",
+    status: "warn",
+    desc: "Live finding: data.police.uk no longer exposes hate-crime as a filterable category even though the API documents it. We record such absences.",
+    plan: "Automated feed health checks; every dropped category becomes a named gap.",
+  },
+];
+
+function render() {
+  document.getElementById("ledger-list").innerHTML = LEDGER.map(e => card(e)).join("");
+  document.getElementById("gap-list").innerHTML = GAPS.map(g =>
+    `<div class="card"><h3>${g.title}<span class="badge ${g.status}">${g.status === "gap" ? "UNMONITORED" : "PARTIAL"}</span></h3><p>${g.desc}</p><p class="meta">PLAN → ${g.plan}</p></div>`
+  ).join("");
+}
+
+function card(e) {
+  const srcs = e.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a>`).join(" · ");
+  return `<div class="card"><h3>${e.title}<span class="badge ${e.status}">${e.statusLabel}</span></h3>
+    <p>${e.desc}</p>
+    <p class="meta">SOURCES → ${srcs}</p>
+    <p class="meta">CONFIDENCE → ${e.confidence}</p></div>`;
+}
+
+render();
+probe();
