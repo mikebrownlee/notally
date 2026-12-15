@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-14T17:09:33+00:00",
- "checkedDate": "2026-12-14",
+ "generated": "2026-12-15T23:36:56+00:00",
+ "checkedDate": "2026-12-15",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -27,7 +27,7 @@
    "note": null
   },
   "worldbank": {
-   "status": 200,
+   "status": 502,
    "note": null
   },
   "eurostat": {
@@ -43,15 +43,15 @@
    "note": null
   },
   "uscirf": {
-   "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "status": 200,
+   "note": null
   },
   "osce": {
    "status": 200,
    "note": null
   },
   "state-religion": {
-   "status": 407,
+   "status": 403,
    "note": "live (bot-protected, reachable in a browser)"
   },
   "uscensus": {
@@ -111,12 +111,12 @@
    "note": null
   },
   "tuik-portal-tr": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   "gastat-sa": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "The read operation timed out"
   },
   "statssa-religion-za": {
    "status": 200,
@@ -159,8 +159,8 @@
    "note": null
   },
   "dane-co": {
-   "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "status": 502,
+   "note": null
   },
   "ine-cl": {
    "status": 200,
@@ -227,8 +227,8 @@
    "note": null
   },
   "elstat-gr": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "The read operation timed out"
   },
   "ksh-hu": {
    "status": 200,
@@ -375,8 +375,8 @@
    "note": null
   },
   "gwu-extremism": {
-   "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "status": 200,
+   "note": null
   },
   "ncjrs": {
    "status": 200,

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "source": "World Bank open data (official, public domain)",
  "sourceUrl": "https://data.worldbank.org",
  "countries": {
@@ -52,40 +52,13 @@
     "year": 2025,
     "value": 36435861
    },
-   "name": "Poland",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": -0.338028518667454
-   }
+   "name": "Poland"
   },
   "ITA": {
-   "iso3": "ITA",
-   "SP.POP.TOTL": {
-    "label": "Population, total",
-    "year": 2025,
-    "value": 58915656
-   },
-   "name": "Italy",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": -0.0628633523365352
-   }
+   "iso3": "ITA"
   },
   "ESP": {
-   "iso3": "ESP",
-   "SP.POP.TOTL": {
-    "label": "Population, total",
-    "year": 2025,
-    "value": 49355143
-   },
-   "name": "Spain",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 1.03113431966787
-   }
+   "iso3": "ESP"
   },
   "NLD": {
    "iso3": "NLD",
@@ -94,12 +67,7 @@
     "year": 2025,
     "value": 18087633
    },
-   "name": "Netherlands",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 0.521869714098474
-   }
+   "name": "Netherlands"
   },
   "SWE": {
    "iso3": "SWE",
@@ -192,12 +160,7 @@
     "year": 2025,
     "value": 131946900
    },
-   "name": "Mexico",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 0.826382426690595
-   }
+   "name": "Mexico"
   },
   "IND": {
    "iso3": "IND",
@@ -248,12 +211,7 @@
     "year": 2025,
     "value": 285721236
    },
-   "name": "Indonesia",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 0.784708535785041
-   }
+   "name": "Indonesia"
   },
   "MYS": {
    "iso3": "MYS",
@@ -318,12 +276,7 @@
     "year": 2025,
     "value": 47020774
    },
-   "name": "Iraq",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 2.10351548706844
-   }
+   "name": "Iraq"
   },
   "IRN": {
    "iso3": "IRN",
@@ -360,12 +313,7 @@
     "year": 2025,
     "value": 64747319
    },
-   "name": "South Africa",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 1.14969203871645
-   }
+   "name": "South Africa"
   },
   "KEN": {
    "iso3": "KEN",
@@ -383,17 +331,12 @@
   },
   "AUS": {
    "iso3": "AUS",
-   "SP.POP.TOTL": {
-    "label": "Population, total",
-    "year": 2025,
-    "value": 27614411
-   },
-   "name": "Australia",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
     "value": 1.53308964338105
-   }
+   },
+   "name": "Australia"
   },
   "JPN": {
    "iso3": "JPN",
