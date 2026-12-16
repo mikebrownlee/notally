@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15T23:36:56+00:00",
- "checkedDate": "2026-12-15",
+ "generated": "2026-12-16T14:47:54+00:00",
+ "checkedDate": "2026-12-16",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -27,7 +27,7 @@
    "note": null
   },
   "worldbank": {
-   "status": 502,
+   "status": 200,
    "note": null
   },
   "eurostat": {
@@ -111,12 +111,12 @@
    "note": null
   },
   "tuik-portal-tr": {
-   "status": null,
-   "note": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+   "status": 200,
+   "note": null
   },
   "gastat-sa": {
-   "status": null,
-   "note": "The read operation timed out"
+   "status": 200,
+   "note": null
   },
   "statssa-religion-za": {
    "status": 200,
@@ -159,7 +159,7 @@
    "note": null
   },
   "dane-co": {
-   "status": 502,
+   "status": 200,
    "note": null
   },
   "ine-cl": {
@@ -187,8 +187,8 @@
    "note": null
   },
   "bka-pmk-de": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error [Errno 104] Connection reset by peer>"
   },
   "ssb-no": {
    "status": 200,
@@ -227,8 +227,8 @@
    "note": null
   },
   "elstat-gr": {
-   "status": null,
-   "note": "The read operation timed out"
+   "status": 200,
+   "note": null
   },
   "ksh-hu": {
    "status": 200,
