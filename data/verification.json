@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16T14:47:54+00:00",
- "checkedDate": "2026-12-16",
+ "generated": "2026-12-17T10:03:43+00:00",
+ "checkedDate": "2026-12-17",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -188,7 +188,7 @@
   },
   "bka-pmk-de": {
    "status": null,
-   "note": "<urlopen error [Errno 104] Connection reset by peer>"
+   "note": "<urlopen error timed out>"
   },
   "ssb-no": {
    "status": 200,
@@ -279,8 +279,8 @@
    "note": null
   },
   "hal-religion": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "plos-hate-crime": {
    "status": 200,

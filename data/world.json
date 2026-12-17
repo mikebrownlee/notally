@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "source": "World Bank open data (official, public domain)",
  "sourceUrl": "https://data.worldbank.org",
  "countries": {
@@ -19,17 +19,12 @@
   },
   "FRA": {
    "iso3": "FRA",
-   "SP.POP.TOTL": {
-    "label": "Population, total",
-    "year": 2025,
-    "value": 68720337
-   },
-   "name": "France",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
     "value": 0.245766211891762
-   }
+   },
+   "name": "France"
   },
   "DEU": {
    "iso3": "DEU",
@@ -47,12 +42,17 @@
   },
   "POL": {
    "iso3": "POL",
+   "SP.POP.TOTL": {
+    "label": "Population, total",
+    "year": 2025,
+    "value": 36435861
+   },
+   "name": "Poland",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
     "value": -0.338028518667454
-   },
-   "name": "Poland"
+   }
   },
   "ITA": {
    "iso3": "ITA",
@@ -98,12 +98,17 @@
   },
   "SWE": {
    "iso3": "SWE",
+   "SP.POP.TOTL": {
+    "label": "Population, total",
+    "year": 2025,
+    "value": 10596620
+   },
+   "name": "Sweden",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
     "value": 0.254281358853672
-   },
-   "name": "Sweden"
+   }
   },
   "TUR": {
    "iso3": "TUR",
@@ -112,7 +117,12 @@
     "year": 2025,
     "value": 85878556
    },
-   "name": "Turkiye"
+   "name": "Turkiye",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 0.419954927193433
+   }
   },
   "UKR": {
    "iso3": "UKR",
