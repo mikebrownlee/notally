@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-17T10:03:43+00:00",
- "checkedDate": "2026-12-17",
+ "generated": "2026-12-18T10:14:41+00:00",
+ "checkedDate": "2026-12-18",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -135,8 +135,8 @@
    "note": null
   },
   "singstat-religion-sg": {
-   "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "status": 200,
+   "note": null
   },
   "psa-pop-ph": {
    "status": 403,
@@ -211,8 +211,8 @@
    "note": null
   },
   "gus-pl": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "statbel-be": {
    "status": 200,
@@ -271,7 +271,7 @@
    "note": null
   },
   "europepmc-hate-crime": {
-   "status": 200,
+   "status": 503,
    "note": null
   },
   "socarxiv": {
@@ -279,8 +279,8 @@
    "note": null
   },
   "hal-religion": {
-   "status": null,
-   "note": "<urlopen error timed out>"
+   "status": 200,
+   "note": null
   },
   "plos-hate-crime": {
    "status": 200,
@@ -303,8 +303,8 @@
    "note": null
   },
   "base": {
-   "status": 200,
-   "note": null
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
   },
   "zenodo": {
    "status": 200,
@@ -331,8 +331,8 @@
    "note": null
   },
   "gtd": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "wvs": {
    "status": 200,
@@ -395,7 +395,7 @@
    "note": null
   },
   "ijcjsd": {
-   "status": 200,
+   "status": 503,
    "note": null
   },
   "jhs": {

@@ -1,43 +1,37 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "source": "World Bank open data (official, public domain)",
  "sourceUrl": "https://data.worldbank.org",
  "countries": {
   "GBR": {
-   "iso3": "GBR",
-   "SP.POP.TOTL": {
-    "label": "Population, total",
-    "year": 2025,
-    "value": 69487000
-   },
-   "name": "United Kingdom",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 0.296898638478743
-   }
+   "iso3": "GBR"
   },
   "FRA": {
    "iso3": "FRA",
+   "SP.POP.TOTL": {
+    "label": "Population, total",
+    "year": 2025,
+    "value": 68997455
+   },
+   "name": "France",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
-    "value": 0.245766211891762
-   },
-   "name": "France"
+    "value": 0.32154709050337
+   }
   },
   "DEU": {
    "iso3": "DEU",
    "SP.POP.TOTL": {
     "label": "Population, total",
     "year": 2025,
-    "value": 83491249
+    "value": 83522129
    },
    "name": "Germany",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
-    "value": -0.0303506708320264
+    "value": 0.00662840320586062
    }
   },
   "POL": {
@@ -45,13 +39,13 @@
    "SP.POP.TOTL": {
     "label": "Population, total",
     "year": 2025,
-    "value": 36435861
+    "value": 36415130
    },
    "name": "Poland",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
-    "value": -0.338028518667454
+    "value": -0.394941953268741
    }
   },
   "ITA": {
@@ -59,13 +53,13 @@
    "SP.POP.TOTL": {
     "label": "Population, total",
     "year": 2025,
-    "value": 58915656
+    "value": 58943146
    },
    "name": "Italy",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
-    "value": -0.0628633523365352
+    "value": -0.0240898060853336
    }
   },
   "ESP": {
@@ -73,28 +67,18 @@
    "SP.POP.TOTL": {
     "label": "Population, total",
     "year": 2025,
-    "value": 49355143
+    "value": 49359198
    },
-   "name": "Spain",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 1.03113431966787
-   }
+   "name": "Spain"
   },
   "NLD": {
    "iso3": "NLD",
    "SP.POP.TOTL": {
     "label": "Population, total",
     "year": 2025,
-    "value": 18087633
+    "value": 18087118
    },
-   "name": "Netherlands",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 0.521869714098474
-   }
+   "name": "Netherlands"
   },
   "SWE": {
    "iso3": "SWE",
@@ -103,12 +87,7 @@
     "year": 2025,
     "value": 10596620
    },
-   "name": "Sweden",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 0.254281358853672
-   }
+   "name": "Sweden"
   },
   "TUR": {
    "iso3": "TUR",
@@ -117,26 +96,10 @@
     "year": 2025,
     "value": 85878556
    },
-   "name": "Turkiye",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 0.419954927193433
-   }
+   "name": "Turkiye"
   },
   "UKR": {
-   "iso3": "UKR",
-   "SP.POP.TOTL": {
-    "label": "Population, total",
-    "year": 2025,
-    "value": 38980376
-   },
-   "name": "Ukraine",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 2.91573569457478
-   }
+   "iso3": "UKR"
   },
   "USA": {
    "iso3": "USA",
@@ -145,12 +108,7 @@
     "year": 2025,
     "value": 341784857
    },
-   "name": "United States",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 0.522468081877868
-   }
+   "name": "United States"
   },
   "CAN": {
    "iso3": "CAN",
@@ -159,12 +117,7 @@
     "year": 2025,
     "value": 41651653
    },
-   "name": "Canada",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 0.939110272846239
-   }
+   "name": "Canada"
   },
   "BRA": {
    "iso3": "BRA",
@@ -173,26 +126,16 @@
     "year": 2025,
     "value": 212812405
    },
-   "name": "Brazil",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 0.383150642409967
-   }
+   "name": "Brazil"
   },
   "MEX": {
    "iso3": "MEX",
-   "SP.POP.TOTL": {
-    "label": "Population, total",
-    "year": 2025,
-    "value": 131946900
-   },
-   "name": "Mexico",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
     "value": 0.826382426690595
-   }
+   },
+   "name": "Mexico"
   },
   "IND": {
    "iso3": "IND",
