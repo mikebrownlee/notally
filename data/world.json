@@ -1,10 +1,21 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "source": "World Bank open data (official, public domain)",
  "sourceUrl": "https://data.worldbank.org",
  "countries": {
   "GBR": {
-   "iso3": "GBR"
+   "iso3": "GBR",
+   "SP.POP.TOTL": {
+    "label": "Population, total",
+    "year": 2025,
+    "value": 69502000
+   },
+   "name": "United Kingdom",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 0.318483080496787
+   }
   },
   "FRA": {
    "iso3": "FRA",
@@ -69,7 +80,12 @@
     "year": 2025,
     "value": 49359198
    },
-   "name": "Spain"
+   "name": "Spain",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 0.987865559601699
+   }
   },
   "NLD": {
    "iso3": "NLD",
@@ -78,7 +94,12 @@
     "year": 2025,
     "value": 18087118
    },
-   "name": "Netherlands"
+   "name": "Netherlands",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 0.519022424285531
+   }
   },
   "SWE": {
    "iso3": "SWE",
@@ -87,7 +108,12 @@
     "year": 2025,
     "value": 10596620
    },
-   "name": "Sweden"
+   "name": "Sweden",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 0.254281358853672
+   }
   },
   "TUR": {
    "iso3": "TUR",
@@ -96,10 +122,26 @@
     "year": 2025,
     "value": 85878556
    },
-   "name": "Turkiye"
+   "name": "Turkiye",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 0.419954927193433
+   }
   },
   "UKR": {
-   "iso3": "UKR"
+   "iso3": "UKR",
+   "SP.POP.TOTL": {
+    "label": "Population, total",
+    "year": 2025,
+    "value": 38980376
+   },
+   "name": "Ukraine",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 2.91573569457478
+   }
   },
   "USA": {
    "iso3": "USA",
@@ -108,7 +150,12 @@
     "year": 2025,
     "value": 341784857
    },
-   "name": "United States"
+   "name": "United States",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 0.522468081877868
+   }
   },
   "CAN": {
    "iso3": "CAN",
@@ -117,7 +164,12 @@
     "year": 2025,
     "value": 41651653
    },
-   "name": "Canada"
+   "name": "Canada",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 0.939110272846239
+   }
   },
   "BRA": {
    "iso3": "BRA",
@@ -126,16 +178,26 @@
     "year": 2025,
     "value": 212812405
    },
-   "name": "Brazil"
+   "name": "Brazil",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 0.383150642409967
+   }
   },
   "MEX": {
    "iso3": "MEX",
+   "SP.POP.TOTL": {
+    "label": "Population, total",
+    "year": 2025,
+    "value": 131946900
+   },
+   "name": "Mexico",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
     "value": 0.826382426690595
-   },
-   "name": "Mexico"
+   }
   },
   "IND": {
    "iso3": "IND",
@@ -256,26 +318,16 @@
     "year": 2025,
     "value": 47020774
    },
-   "name": "Iraq",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 2.10351548706844
-   }
+   "name": "Iraq"
   },
   "IRN": {
    "iso3": "IRN",
-   "SP.POP.TOTL": {
-    "label": "Population, total",
-    "year": 2025,
-    "value": 92417681
-   },
-   "name": "Iran, Islamic Rep.",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
     "value": 0.923930875479985
-   }
+   },
+   "name": "Iran, Islamic Rep."
   },
   "ISR": {
    "iso3": "ISR",
@@ -324,14 +376,9 @@
    "SP.POP.TOTL": {
     "label": "Population, total",
     "year": 2025,
-    "value": 27614411
+    "value": 27611026
    },
-   "name": "Australia",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 1.53308964338105
-   }
+   "name": "Australia"
   },
   "JPN": {
    "iso3": "JPN",

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-18T10:14:41+00:00",
- "checkedDate": "2026-12-18",
+ "generated": "2026-12-19T09:36:51+00:00",
+ "checkedDate": "2026-12-19",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -103,8 +103,8 @@
    "note": "live (bot-protected, reachable in a browser)"
   },
   "nbs-ng": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "The read operation timed out"
   },
   "capmas-pub-eg": {
    "status": 200,
@@ -135,8 +135,8 @@
    "note": null
   },
   "singstat-religion-sg": {
-   "status": 200,
-   "note": null
+   "status": 403,
+   "note": "live (bot-protected, reachable in a browser)"
   },
   "psa-pop-ph": {
    "status": 403,
@@ -211,8 +211,8 @@
    "note": null
   },
   "gus-pl": {
-   "status": null,
-   "note": "<urlopen error timed out>"
+   "status": 200,
+   "note": null
   },
   "statbel-be": {
    "status": 200,
@@ -271,7 +271,7 @@
    "note": null
   },
   "europepmc-hate-crime": {
-   "status": 503,
+   "status": 200,
    "note": null
   },
   "socarxiv": {
@@ -303,8 +303,8 @@
    "note": null
   },
   "base": {
-   "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "status": 200,
+   "note": null
   },
   "zenodo": {
    "status": 200,
@@ -332,7 +332,7 @@
   },
   "gtd": {
    "status": null,
-   "note": "<urlopen error timed out>"
+   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain "
   },
   "wvs": {
    "status": 200,
@@ -391,8 +391,8 @@
    "note": null
   },
   "cps": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "ijcjsd": {
    "status": 503,
