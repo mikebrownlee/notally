@@ -1,5 +1,5 @@
 {
-  "note": "Every source NoTally cites. 'official' = government/national-statistics body. 'api' = machine-readable official feed. 'paper' = academic/research papers (arXiv, Crossref). 'social' = social platform, used only as a signal to be cross-checked, never as a primary fact. Gov sources gathered by the Grok monitor agent (39 countries/bodies). Paper/research sources gathered by the Grok monitor agent (47).",
+  "note": "Every source NoTally cites, and what it is. 'official' = government/national-statistics body. 'api' = machine-readable official feed. 'paper' = research resources, not individual papers or direct citations: searches/indexes (arXiv, Crossref, OpenAlex, DOAJ), journals, datasets/surveys, and organisations/repositories. They orient and corroborate research but are never standalone evidence for a specific claim. 'social' = social platform, used only as a signal to be cross-checked against official sources, never as primary proof.",
   "sources": [
     {
       "id": "ons-crime",

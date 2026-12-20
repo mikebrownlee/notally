@@ -186,10 +186,24 @@ function limitRows(container, rows, limit, label) {
 }
 
 function checkState(check) {
-  if (!check) return "Unchecked";
-  if (check.status >= 200 && check.status < 400) return "Live";
-  if ([403, 407].includes(check.status) && check.note?.includes("bot-protected")) return "Protected";
-  return "Broken";
+  if (!check) return "Missing";
+  const s = check.status;
+  if (Number.isInteger(s) && s >= 200 && s < 300) return "OK";
+  if (s === 403 || s === 407) return "Blocked";
+  return "Failed";
+}
+
+// Honest, status-derived detail. Ignores stale notes that falsely claim browser reachability.
+function stateDetail(state, check) {
+  if (!check) return "No check record";
+  if (state === "OK") return "HTTP " + check.status;
+  if (state === "Blocked") {
+    return check.status === 407
+      ? "407 · proxy auth — access unverified"
+      : "403 · denied to this client — reason unverified";
+  }
+  const note = check.note && !/reachable in a browser/.test(check.note) ? check.note : null;
+  return note || (check.status != null ? "HTTP " + check.status : "no response");
 }
 
 async function verification() {
@@ -205,7 +219,7 @@ async function verification() {
     return;
   }
   const checks = report.value?.sources;
-  const colors = {Broken: "err", Unchecked: "dim", Live: "ok", Protected: "warn"};
+  const colors = {Failed: "err", Missing: "dim", OK: "ok", Blocked: "warn"};
   const summary = node("div", "", "summary");
   const meter = node("div", "", "meter");
   meter.setAttribute("aria-hidden", "true");
@@ -221,10 +235,11 @@ async function verification() {
       link.href = source.url;
       if (source.type === "social") link.append(node("small", "Social · signal only"));
       const badge = node("span", state, "indicator " + color);
-      if (check) badge.title = [check.status, check.note].filter(Boolean).join(" · ");
+      const detail = stateDetail(state, check);
+      badge.title = detail;
       row.append(link, badge);
-      if (state === "Protected" || state === "Broken") {
-        row.append(node("small", badge.title || "No response"));
+      if (state === "Blocked" || state === "Failed" || state === "Missing") {
+        row.append(node("small", detail));
       }
       list.append(row);
     }
