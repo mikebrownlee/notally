@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "source": "World Bank open data (official, public domain)",
  "sourceUrl": "https://data.worldbank.org",
  "countries": {
@@ -318,16 +318,26 @@
     "year": 2025,
     "value": 47020774
    },
-   "name": "Iraq"
+   "name": "Iraq",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 2.10351548706844
+   }
   },
   "IRN": {
    "iso3": "IRN",
+   "SP.POP.TOTL": {
+    "label": "Population, total",
+    "year": 2025,
+    "value": 92417681
+   },
+   "name": "Iran, Islamic Rep.",
    "SP.POP.GROW": {
     "label": "Population growth (annual %)",
     "year": 2025,
     "value": 0.923930875479985
-   },
-   "name": "Iran, Islamic Rep."
+   }
   },
   "ISR": {
    "iso3": "ISR",
@@ -378,7 +388,12 @@
     "year": 2025,
     "value": 27611026
    },
-   "name": "Australia"
+   "name": "Australia",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 1.52083079967382
+   }
   },
   "JPN": {
    "iso3": "JPN",
