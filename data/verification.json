@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20T09:33:45+00:00",
- "checkedDate": "2026-12-20",
+ "generated": "2026-12-21T11:12:06+00:00",
+ "checkedDate": "2026-12-21",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -20,7 +20,7 @@
   },
   "fbi-cde": {
    "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "bjs": {
    "status": 200,
@@ -52,7 +52,7 @@
   },
   "state-religion": {
    "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "uscensus": {
    "status": 200,
@@ -100,7 +100,7 @@
   },
   "bps-religion-id": {
    "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "nbs-ng": {
    "status": 200,
@@ -111,8 +111,8 @@
    "note": null
   },
   "tuik-portal-tr": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   "gastat-sa": {
    "status": 200,
@@ -124,11 +124,11 @@
   },
   "ibge-sidra-religions-br": {
    "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "kosis-kr": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "opendosm-my": {
    "status": 200,
@@ -140,7 +140,7 @@
   },
   "psa-pop-ph": {
    "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "gss-census-gh": {
    "status": 200,
@@ -219,8 +219,8 @@
    "note": null
   },
   "ine-pt": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "czso-cz": {
    "status": 200,
@@ -255,11 +255,11 @@
    "note": null
   },
   "openalex-hate-crime": {
-   "status": 200,
+   "status": 429,
    "note": null
   },
   "openalex-demography": {
-   "status": 200,
+   "status": 429,
    "note": null
   },
   "doaj-hate-crime": {
@@ -312,7 +312,7 @@
   },
   "crimrxiv": {
    "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "pew-religion-datasets": {
    "status": 200,
@@ -332,7 +332,7 @@
   },
   "gtd": {
    "status": null,
-   "note": "<urlopen error timed out>"
+   "note": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain "
   },
   "wvs": {
    "status": 200,
@@ -360,7 +360,7 @@
   },
   "gesis": {
    "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "prri": {
    "status": 200,
@@ -372,7 +372,7 @@
   },
   "crex": {
    "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "gwu-extremism": {
    "status": 200,
@@ -416,11 +416,11 @@
   },
   "jssr": {
    "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "sociology-of-religion": {
    "status": 403,
-   "note": "live (bot-protected, reachable in a browser)"
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "international-criminology": {
    "status": 200,
