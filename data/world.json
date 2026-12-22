@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "source": "World Bank open data (official, public domain)",
  "sourceUrl": "https://data.worldbank.org",
  "countries": {
@@ -368,7 +368,18 @@
    }
   },
   "KEN": {
-   "iso3": "KEN"
+   "iso3": "KEN",
+   "SP.POP.TOTL": {
+    "label": "Population, total",
+    "year": 2025,
+    "value": 57532493
+   },
+   "name": "Kenya",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 1.92967823977399
+   }
   },
   "AUS": {
    "iso3": "AUS",
@@ -377,7 +388,12 @@
     "year": 2025,
     "value": 27611026
    },
-   "name": "Australia"
+   "name": "Australia",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 1.52083079967382
+   }
   },
   "JPN": {
    "iso3": "JPN",
@@ -386,7 +402,12 @@
     "year": 2025,
     "value": 123366734
    },
-   "name": "Japan"
+   "name": "Japan",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": -0.492142838725375
+   }
   },
   "RUS": {
    "iso3": "RUS",
@@ -395,7 +416,12 @@
     "year": 2025,
     "value": 143513328
    },
-   "name": "Russian Federation"
+   "name": "Russian Federation",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": -0.108864402490546
+   }
   }
  }
 }
