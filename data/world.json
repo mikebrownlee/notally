@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "source": "World Bank open data (official, public domain)",
  "sourceUrl": "https://data.worldbank.org",
  "countries": {
@@ -304,12 +304,7 @@
     "year": 2025,
     "value": 36973555
    },
-   "name": "Saudi Arabia",
-   "SP.POP.GROW": {
-    "label": "Population growth (annual %)",
-    "year": 2025,
-    "value": 4.63120314543082
-   }
+   "name": "Saudi Arabia"
   },
   "IRQ": {
    "iso3": "IRQ",

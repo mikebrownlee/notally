@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-23T10:28:06+00:00",
- "checkedDate": "2026-12-23",
+ "generated": "2026-12-24T10:54:57+00:00",
+ "checkedDate": "2026-12-24",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -59,7 +59,7 @@
    "note": null
   },
   "abs-au": {
-   "status": 200,
+   "status": 503,
    "note": null
   },
   "statcan-ca": {
@@ -187,16 +187,16 @@
    "note": null
   },
   "bka-pmk-de": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "ssb-no": {
    "status": 200,
    "note": null
   },
   "dst-dk": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "statfi-fi": {
    "status": 200,
@@ -275,7 +275,7 @@
    "note": null
   },
   "socarxiv": {
-   "status": 500,
+   "status": 200,
    "note": null
   },
   "hal-religion": {
@@ -391,12 +391,12 @@
    "note": null
   },
   "cps": {
-   "status": null,
-   "note": "<urlopen error timed out>"
+   "status": 200,
+   "note": null
   },
   "ijcjsd": {
-   "status": 403,
-   "note": "403 denied to this client \u2014 reason unverified"
+   "status": 200,
+   "note": null
   },
   "jhs": {
    "status": 200,
