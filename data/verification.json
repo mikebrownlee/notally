@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-24T10:54:57+00:00",
- "checkedDate": "2026-12-24",
+ "generated": "2026-12-25T10:47:01+00:00",
+ "checkedDate": "2026-12-25",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -103,12 +103,12 @@
    "note": "403 denied to this client \u2014 reason unverified"
   },
   "nbs-ng": {
-   "status": null,
-   "note": "<urlopen error _ssl.c:994: The handshake operation timed out>"
-  },
-  "capmas-pub-eg": {
    "status": 200,
    "note": null
+  },
+  "capmas-pub-eg": {
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "tuik-portal-tr": {
    "status": 200,
@@ -167,8 +167,8 @@
    "note": null
   },
   "istat-db-it": {
-   "status": null,
-   "note": "<urlopen error timed out>"
+   "status": 200,
+   "note": null
   },
   "ine-es": {
    "status": 200,
@@ -411,7 +411,7 @@
    "note": null
   },
   "rrr": {
-   "status": 200,
+   "status": 503,
    "note": null
   },
   "jssr": {
@@ -423,7 +423,7 @@
    "note": "403 denied to this client \u2014 reason unverified"
   },
   "international-criminology": {
-   "status": 200,
+   "status": 503,
    "note": null
   },
   "jrv": {
