@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-25T10:47:01+00:00",
- "checkedDate": "2026-12-25",
+ "generated": "2026-12-26T10:16:06+00:00",
+ "checkedDate": "2026-12-26",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -107,8 +107,8 @@
    "note": null
   },
   "capmas-pub-eg": {
-   "status": null,
-   "note": "<urlopen error timed out>"
+   "status": 200,
+   "note": null
   },
   "tuik-portal-tr": {
    "status": 200,
@@ -159,7 +159,7 @@
    "note": null
   },
   "dane-co": {
-   "status": 200,
+   "status": 502,
    "note": null
   },
   "ine-cl": {
@@ -188,7 +188,7 @@
   },
   "bka-pmk-de": {
    "status": null,
-   "note": "<urlopen error timed out>"
+   "note": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   "ssb-no": {
    "status": 200,
@@ -395,8 +395,8 @@
    "note": null
   },
   "ijcjsd": {
-   "status": 200,
-   "note": null
+   "status": 403,
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "jhs": {
    "status": 200,
