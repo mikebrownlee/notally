@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26T10:16:06+00:00",
- "checkedDate": "2026-12-26",
+ "generated": "2026-12-27T10:30:01+00:00",
+ "checkedDate": "2026-12-27",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -103,8 +103,8 @@
    "note": "403 denied to this client \u2014 reason unverified"
   },
   "nbs-ng": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "Remote end closed connection without response"
   },
   "capmas-pub-eg": {
    "status": 200,
@@ -159,7 +159,7 @@
    "note": null
   },
   "dane-co": {
-   "status": 502,
+   "status": 200,
    "note": null
   },
   "ine-cl": {
@@ -188,7 +188,7 @@
   },
   "bka-pmk-de": {
    "status": null,
-   "note": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+   "note": "<urlopen error timed out>"
   },
   "ssb-no": {
    "status": 200,
