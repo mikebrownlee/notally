@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-28T11:50:11+00:00",
- "checkedDate": "2026-12-28",
+ "generated": "2026-12-29T11:29:29+00:00",
+ "checkedDate": "2026-12-29",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -39,8 +39,8 @@
    "note": null
   },
   "pew": {
-   "status": 403,
-   "note": "403 denied to this client \u2014 reason unverified"
+   "status": 200,
+   "note": null
   },
   "uscirf": {
    "status": 200,
@@ -71,7 +71,7 @@
    "note": null
   },
   "insee-fr": {
-   "status": 200,
+   "status": 500,
    "note": null
   },
   "stat-go-jp": {
@@ -159,8 +159,8 @@
    "note": null
   },
   "dane-co": {
-   "status": null,
-   "note": "<urlopen error timed out>"
+   "status": 200,
+   "note": null
   },
   "ine-cl": {
    "status": 200,
@@ -187,8 +187,8 @@
    "note": null
   },
   "bka-pmk-de": {
-   "status": null,
-   "note": "<urlopen error timed out>"
+   "status": 200,
+   "note": null
   },
   "ssb-no": {
    "status": 200,
@@ -263,11 +263,11 @@
    "note": null
   },
   "doaj-hate-crime": {
-   "status": 502,
+   "status": 200,
    "note": null
   },
   "doaj-criminology": {
-   "status": 502,
+   "status": 200,
    "note": null
   },
   "europepmc-hate-crime": {
@@ -319,8 +319,8 @@
    "note": null
   },
   "pew-global-religious-futures": {
-   "status": 403,
-   "note": "403 denied to this client \u2014 reason unverified"
+   "status": 200,
+   "note": null
   },
   "arda": {
    "status": 200,
@@ -395,8 +395,8 @@
    "note": null
   },
   "ijcjsd": {
-   "status": 200,
-   "note": null
+   "status": 403,
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "jhs": {
    "status": 200,
