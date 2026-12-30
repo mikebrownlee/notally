@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "source": "World Bank open data (official, public domain)",
  "sourceUrl": "https://data.worldbank.org",
  "countries": {
@@ -10,7 +10,12 @@
     "year": 2025,
     "value": 69502000
    },
-   "name": "United Kingdom"
+   "name": "United Kingdom",
+   "SP.POP.GROW": {
+    "label": "Population growth (annual %)",
+    "year": 2025,
+    "value": 0.318483080496787
+   }
   },
   "FRA": {
    "iso3": "FRA",
