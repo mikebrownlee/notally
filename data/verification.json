@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T11:14:53+00:00",
- "checkedDate": "2026-12-31",
+ "generated": "2027-01-01T11:25:53+00:00",
+ "checkedDate": "2027-01-01",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -39,8 +39,8 @@
    "note": null
   },
   "pew": {
-   "status": 403,
-   "note": "403 denied to this client \u2014 reason unverified"
+   "status": 200,
+   "note": null
   },
   "uscirf": {
    "status": 200,
@@ -111,8 +111,8 @@
    "note": null
   },
   "tuik-portal-tr": {
-   "status": null,
-   "note": "The read operation timed out"
+   "status": 200,
+   "note": null
   },
   "gastat-sa": {
    "status": 200,
@@ -187,8 +187,8 @@
    "note": null
   },
   "bka-pmk-de": {
-   "status": null,
-   "note": "<urlopen error timed out>"
+   "status": 200,
+   "note": null
   },
   "ssb-no": {
    "status": 200,
@@ -219,8 +219,8 @@
    "note": null
   },
   "ine-pt": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "czso-cz": {
    "status": 200,
@@ -315,12 +315,12 @@
    "note": "403 denied to this client \u2014 reason unverified"
   },
   "pew-religion-datasets": {
-   "status": 403,
-   "note": "403 denied to this client \u2014 reason unverified"
+   "status": 200,
+   "note": null
   },
   "pew-global-religious-futures": {
-   "status": 403,
-   "note": "403 denied to this client \u2014 reason unverified"
+   "status": 200,
+   "note": null
   },
   "arda": {
    "status": 200,
@@ -395,8 +395,8 @@
    "note": null
   },
   "ijcjsd": {
-   "status": 200,
-   "note": null
+   "status": 403,
+   "note": "403 denied to this client \u2014 reason unverified"
   },
   "jhs": {
    "status": 200,
