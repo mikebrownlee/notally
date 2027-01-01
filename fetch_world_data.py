@@ -22,7 +22,7 @@ INDICATORS = {
     "SP.POP.GROW": "Population growth (annual %)",
 }
 
-WB = "https://api.worldbank.org/v2/country/{iso}/indicator/{ind}?date={year}&format=json"
+WB = "https://api.worldbank.org/v2/country/{iso}/indicator/{ind}?mrnev=1&format=json&per_page=100"
 
 
 def fetch(url, retries=3):
@@ -37,38 +37,98 @@ def fetch(url, retries=3):
             time.sleep(2 * (i + 1))
 
 
+def extract_latest_by_country(data):
+    """Return {iso3: (year, value, country_name)} for non-null World Bank rows."""
+    found = {}
+    if not isinstance(data, list) or len(data) < 2 or not isinstance(data[1], list):
+        return found
+    for row in data[1]:
+        if not isinstance(row, dict) or row.get("value") is None:
+            continue
+        iso = row.get("countryiso3code")
+        if not iso or iso in found:
+            continue
+        try:
+            year = int(row["date"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        name = (row.get("country") or {}).get("value")
+        found[iso] = (year, row["value"], name)
+    return found
+
+
+def update_history(path, snapshot):
+    """Append today's snapshot or replace an existing entry for the same date."""
+    lines = []
+    try:
+        with open(path) as f:
+            lines = [line.strip() for line in f if line.strip()]
+    except FileNotFoundError:
+        pass
+    kept = []
+    for line in lines:
+        try:
+            if json.loads(line).get("date") == snapshot["date"]:
+                continue
+        except json.JSONDecodeError:
+            pass
+        kept.append(line)
+    kept.append(json.dumps(snapshot))
+    with open(path, "w") as f:
+        f.write("\n".join(kept) + "\n")
+
+
 def main():
-    year = date.today().year - 1
     out = {
         "generated": date.today().isoformat(),
         "source": "World Bank open data (official, public domain)",
         "sourceUrl": "https://data.worldbank.org",
-        "countries": {},
+        "countries": {iso: {"iso3": iso} for iso in COUNTRIES},
     }
-    for iso in COUNTRIES:
-        entry = {"iso3": iso}
-        for ind, label in INDICATORS.items():
+    codes = ";".join(COUNTRIES)
+    for ind, label in INDICATORS.items():
+        found = {}
+        try:
+            found = extract_latest_by_country(fetch(WB.format(iso=codes, ind=ind)))
+        except Exception as e:
+            print(f"WARN batch {ind}: {e}")
+        # Fall back per-country for any ISO3 omitted from the batch response.
+        for iso in COUNTRIES:
+            if iso in found:
+                continue
             try:
-                data = fetch(WB.format(iso=iso, ind=ind, year=year))
-                if isinstance(data, list) and len(data) > 1 and data[1]:
-                    entry[ind] = {"label": label, "year": year, "value": data[1][0]["value"]}
-                    entry.setdefault("name", data[1][0].get("country", {}).get("value", iso))
+                single = extract_latest_by_country(fetch(WB.format(iso=iso, ind=ind)))
+                if iso in single:
+                    found[iso] = single[iso]
             except Exception as e:  # one country failing must not kill the run
                 print(f"WARN {iso} {ind}: {e}")
-        out["countries"][iso] = entry
+        for iso in COUNTRIES:
+            if iso not in found:
+                continue
+            year, value, name = found[iso]
+            entry = out["countries"][iso]
+            entry[ind] = {"label": label, "year": year, "value": value}
+            entry.setdefault("name", name or iso)
+
+    populations = {
+        iso: e["SP.POP.TOTL"]["value"]
+        for iso, e in out["countries"].items()
+        if e.get("SP.POP.TOTL")
+    }
+    if not populations:
+        raise SystemExit("ERROR: no World Bank population values returned; keeping existing data/world.json")
 
     with open("data/world.json", "w") as f:
         json.dump(out, f, indent=1)
 
-    # append a time-series snapshot for /api/history
+    # append or update today's time-series snapshot for /api/history
     snapshot = {
         "date": date.today().isoformat(),
-        "populations": {iso: e["SP.POP.TOTL"]["value"] for iso, e in out["countries"].items() if e.get("SP.POP.TOTL")},
+        "populations": populations,
     }
-    with open("data/history.jsonl", "a") as f:
-        f.write(json.dumps(snapshot) + "\n")
+    update_history("data/history.jsonl", snapshot)
 
-    print(f"wrote data/world.json — {len(out['countries'])} countries")
+    print(f"wrote data/world.json — {len(populations)}/{len(out['countries'])} countries populated")
 
 
 if __name__ == "__main__":
