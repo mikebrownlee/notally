@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T11:25:53+00:00",
- "checkedDate": "2027-01-01",
+ "generated": "2027-01-02T10:35:02+00:00",
+ "checkedDate": "2027-01-02",
  "sources": {
   "ons-crime": {
    "status": 200,
@@ -91,7 +91,7 @@
    "note": null
   },
   "ncrb-cii-in": {
-   "status": 200,
+   "status": 503,
    "note": null
   },
   "pbs-pk": {
@@ -107,8 +107,8 @@
    "note": null
   },
   "capmas-pub-eg": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "tuik-portal-tr": {
    "status": 200,
@@ -187,8 +187,8 @@
    "note": null
   },
   "bka-pmk-de": {
-   "status": 200,
-   "note": null
+   "status": null,
+   "note": "<urlopen error timed out>"
   },
   "ssb-no": {
    "status": 200,
@@ -219,8 +219,8 @@
    "note": null
   },
   "ine-pt": {
-   "status": null,
-   "note": "<urlopen error timed out>"
+   "status": 200,
+   "note": null
   },
   "czso-cz": {
    "status": 200,
@@ -395,8 +395,8 @@
    "note": null
   },
   "ijcjsd": {
-   "status": 403,
-   "note": "403 denied to this client \u2014 reason unverified"
+   "status": 200,
+   "note": null
   },
   "jhs": {
    "status": 200,
